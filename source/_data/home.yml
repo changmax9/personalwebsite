@@ -1,0 +1,58 @@
+about_title: About
+bio:
+  - "Max Chang (Man Ching Chang) is a student at <strong>Shanghai High School International Division</strong>, with primary academic interests in <strong>philosophy</strong> and <strong>psychology</strong>."
+  - "His interests lie particularly in the ways individuals form beliefs, evaluate information, and make judgments within social environments. He is interested in social psychology, conformity, pluralistic ignorance, and the influence of perceived social norms on individual behavior."
+  - "Alongside these psychological questions, Max explores their philosophical implications through epistemology, social epistemology, and political philosophy. He is particularly interested in the relationship between individual reasoning and collective judgment, including whether majority agreement can provide meaningful epistemic justification for political decisions."
+  - "His academic work reflects an ongoing attempt to connect empirical questions about human behavior with philosophical questions about rationality, knowledge, and justification."
+  - "Beyond academics, Max is involved in music composition and orchestral conducting, as well as the development of small digital projects related to human behavior and interactive learning."
+
+inquiry:
+  title: Central Intellectual Positioning
+  intro: "My academic inquiry sits at the intersection of two connected questions: how human beings actually form beliefs, make judgments, and behave in social environments, and when those beliefs, judgments, and collective decisions ought to be considered rational, justified, or correct."
+  intersections:
+    - "Psychology × Epistemology"
+    - "Social Psychology × Political Philosophy"
+    - "Individual Beliefs × Collective Decisions"
+    - "Social Influence × Rationality"
+    - "Human Behavior × Technology"
+  lenses:
+    - discipline: Psychology
+      question_type: Empirical Inquiry
+      premise: "Psychology helps me investigate how people actually think, perceive social norms, and respond to others in group environments."
+      areas:
+        - Social Psychology
+        - Social Influence
+        - Conformity
+        - Pluralistic Ignorance
+        - Social Norms
+        - Group Dynamics
+        - Adolescent Decision-Making
+        - Behavioral Research
+        - Memory & Cognition
+    - discipline: Philosophy
+      question_type: Normative Inquiry
+      premise: "Philosophy allows me to examine whether the reasoning behind individual beliefs and collective decisions is genuinely justified."
+      areas:
+        - Epistemology
+        - Social Epistemology
+        - Political Epistemology
+        - Epistemology of Testimony
+        - Political Philosophy
+        - Collective Rationality
+        - Philosophy of Social Science
+        - Majority Rule & Democratic Legitimacy
+
+posts_title: Research & Exploratory Inquiries
+
+news_title: News & Updates
+news:
+  - date: "2026"
+    content: "Developed an ongoing philosophical manuscript on majority rule and political epistemology."
+  - date: "2026"
+    content: "Continued collaborative research into adolescent virtual purchasing and peer influence."
+  - date: "2026"
+    content: "Prepared and performed Arturo Márquez's Danzón No. 2 with the SHS Youth Philharmonic Orchestra."
+  - date: "2024"
+    content: "Founded the SHS Youth Philharmonic Orchestra, serving as Founder and Music Director."
+  - date: "2024"
+    content: "Founded Yueyun Society."

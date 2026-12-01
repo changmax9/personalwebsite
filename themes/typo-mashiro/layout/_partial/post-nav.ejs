@@ -1,0 +1,20 @@
+<% if (page.prev || page.next) { %>
+<nav id="article-nav" aria-label="Post navigation">
+  <div>
+    <% if (page.prev) { %>
+    <a class="article-nav-link is-newer" href="<%- url_for(page.prev.path) %>">
+      <span class="article-nav-caption">&larr; <%= __('newer') %></span>
+      <span class="article-nav-title"><%= page.prev.title || '(Untitled)' %></span>
+    </a>
+    <% } %>
+  </div>
+  <div>
+    <% if (page.next) { %>
+    <a class="article-nav-link is-older" href="<%- url_for(page.next.path) %>">
+      <span class="article-nav-caption"><%= __('older') %> &rarr;</span>
+      <span class="article-nav-title"><%= page.next.title || '(Untitled)' %></span>
+    </a>
+    <% } %>
+  </div>
+</nav>
+<% } %>

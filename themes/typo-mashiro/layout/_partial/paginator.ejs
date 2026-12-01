@@ -1,0 +1,9 @@
+<% if (page.total > 1) { %>
+<nav class="paginator" aria-label="Pagination">
+  <%- paginator({
+    prev_text: '&laquo; ' + __('prev'),
+    next_text: __('next') + ' &raquo;',
+    escape: false
+  }) %>
+</nav>
+<% } %>

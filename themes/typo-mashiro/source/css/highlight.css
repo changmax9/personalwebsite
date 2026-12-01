@@ -1,0 +1,227 @@
+@charset "utf-8";
+
+/* ==========================================================================
+ * Code Blocks & Syntax Highlighting
+ * Typo atom-one-light / atom-one-dark + Mashiro line numbers & copy button
+ * ========================================================================== */
+.article-entry code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-code);
+  border-radius: 3px;
+  padding: 0.14em 0.38em;
+  color: var(--ink);
+}
+
+.article-entry pre,
+.article-entry figure.highlight {
+  margin: 1.4em 0;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-code);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  position: relative;
+}
+
+.article-entry pre {
+  padding: 16px 18px;
+}
+
+.article-entry pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.article-entry figure.highlight table {
+  margin: 0;
+  border: none;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.article-entry figure.highlight td {
+  padding: 0;
+  border: none;
+  vertical-align: top;
+}
+
+.article-entry figure.highlight pre {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 14px 16px;
+}
+
+.article-entry figure.highlight td.gutter {
+  width: 1%;
+  user-select: none;
+  text-align: right;
+  color: var(--ink-muted);
+  border-right: 1px solid var(--border-code);
+  background-color: var(--bg-subtle);
+}
+
+.article-entry figure.highlight td.gutter pre {
+  padding: 14px 10px 14px 14px;
+}
+
+.article-entry figure.highlight td.code {
+  width: 99%;
+}
+
+/* Copy Button (from hexo-theme-mashiro) */
+.article-entry .copy-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .article-entry .copy-button {
+    opacity: 0;
+  }
+  .article-entry figure.highlight:hover .copy-button,
+  .article-entry pre:hover .copy-button,
+  .article-entry .copy-button:focus-visible {
+    opacity: 1;
+  }
+}
+
+.article-entry .copy-button:hover,
+.article-entry .copy-button.is-copied {
+  color: var(--ink);
+  border-color: var(--ink);
+  opacity: 1;
+}
+
+/* ==========================================================================
+ * Atom One Light (Typo light mode)
+ * ========================================================================== */
+.hljs-comment,
+.hljs-quote { color: #6c7280; font-style: italic; }
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula { color: #a626a4; }
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst { color: #c42b1c; }
+
+.hljs-literal { color: #0184bb; }
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string { color: #3d7d34; }
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number { color: #986801; }
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title { color: #3069c6; }
+
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title { color: #b57900; }
+
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* ==========================================================================
+ * Atom One Dark (Typo dark mode)
+ * ========================================================================== */
+:root[data-theme="dark"] .hljs-comment,
+:root[data-theme="dark"] .hljs-quote { color: #7f8796; }
+
+:root[data-theme="dark"] .hljs-doctag,
+:root[data-theme="dark"] .hljs-keyword,
+:root[data-theme="dark"] .hljs-formula { color: #c678dd; }
+
+:root[data-theme="dark"] .hljs-section,
+:root[data-theme="dark"] .hljs-name,
+:root[data-theme="dark"] .hljs-selector-tag,
+:root[data-theme="dark"] .hljs-deletion,
+:root[data-theme="dark"] .hljs-subst { color: #e06c75; }
+
+:root[data-theme="dark"] .hljs-literal { color: #56b6c2; }
+
+:root[data-theme="dark"] .hljs-string,
+:root[data-theme="dark"] .hljs-regexp,
+:root[data-theme="dark"] .hljs-addition,
+:root[data-theme="dark"] .hljs-attribute,
+:root[data-theme="dark"] .hljs-meta .hljs-string { color: #98c379; }
+
+:root[data-theme="dark"] .hljs-attr,
+:root[data-theme="dark"] .hljs-variable,
+:root[data-theme="dark"] .hljs-template-variable,
+:root[data-theme="dark"] .hljs-type,
+:root[data-theme="dark"] .hljs-selector-class,
+:root[data-theme="dark"] .hljs-selector-attr,
+:root[data-theme="dark"] .hljs-selector-pseudo,
+:root[data-theme="dark"] .hljs-number { color: #d19a66; }
+
+:root[data-theme="dark"] .hljs-symbol,
+:root[data-theme="dark"] .hljs-bullet,
+:root[data-theme="dark"] .hljs-link,
+:root[data-theme="dark"] .hljs-meta,
+:root[data-theme="dark"] .hljs-selector-id,
+:root[data-theme="dark"] .hljs-title { color: #61aeee; }
+
+:root[data-theme="dark"] .hljs-built_in,
+:root[data-theme="dark"] .hljs-title.class_,
+:root[data-theme="dark"] .hljs-class .hljs-title { color: #e6c07b; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hljs-comment,
+  :root:not([data-theme="light"]) .hljs-quote { color: #7f8796; }
+  :root:not([data-theme="light"]) .hljs-doctag,
+  :root:not([data-theme="light"]) .hljs-keyword,
+  :root:not([data-theme="light"]) .hljs-formula { color: #c678dd; }
+  :root:not([data-theme="light"]) .hljs-section,
+  :root:not([data-theme="light"]) .hljs-name,
+  :root:not([data-theme="light"]) .hljs-selector-tag,
+  :root:not([data-theme="light"]) .hljs-deletion,
+  :root:not([data-theme="light"]) .hljs-subst { color: #e06c75; }
+  :root:not([data-theme="light"]) .hljs-literal { color: #56b6c2; }
+  :root:not([data-theme="light"]) .hljs-string,
+  :root:not([data-theme="light"]) .hljs-regexp,
+  :root:not([data-theme="light"]) .hljs-addition,
+  :root:not([data-theme="light"]) .hljs-attribute { color: #98c379; }
+  :root:not([data-theme="light"]) .hljs-attr,
+  :root:not([data-theme="light"]) .hljs-variable,
+  :root:not([data-theme="light"]) .hljs-number { color: #d19a66; }
+  :root:not([data-theme="light"]) .hljs-title { color: #61aeee; }
+  :root:not([data-theme="light"]) .hljs-built_in { color: #e6c07b; }
+}

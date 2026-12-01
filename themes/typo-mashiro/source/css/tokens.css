@@ -1,0 +1,183 @@
+@charset "utf-8";
+
+/* ==========================================================================
+ * Bundled Fonts from hexo-theme-mashiro (Latin Modern + CJK Biaodian)
+ * ========================================================================== */
+@font-face {
+  font-family: "LM-Roman-10";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lmroman10-regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "LM-Roman-10";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lmroman10-italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "LM-Roman-10";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/lmroman10-bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "LM-Roman-10";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/lmroman10-bolditalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "LM-Mono-10";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lmmono10-regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "LM-Mono-10";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lmmono10-italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "biaodian";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/biaodian-minus59.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "biaodian";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/biaodian-minus59.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "biaodian";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/biaodian-minus59.ttf") format("truetype");
+}
+
+/* ==========================================================================
+ * Design Tokens — Paper & Ink Monochrome (Typo + Mashiro)
+ * ========================================================================== */
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-quote: #f7f7f7;
+  --bg-header: rgba(255, 255, 255, 0.86);
+  --bg-code: #f8f8f8;
+  --bg-zebra-even: #ffffff;
+  --bg-zebra-odd: #fafafa;
+
+  /* Ink (WCAG AA+ contrast on #ffffff) */
+  --ink: #111111;
+  --ink-body: #222222;
+  --ink-secondary: #555555;
+  --ink-muted: #6e6e6e;
+  --ink-refer: #1c2032;
+
+  /* Rules & Borders */
+  --border: #dddddd;
+  --border-subtle: #ececec;
+  --border-strong: #111111;
+  --border-code: #e5e7eb;
+
+  /* Interactive Accents */
+  --link: #2659b8;
+  --link-hover: #173f8c;
+  --hashtag: #666973;
+  --paginator-inactive: #eeeeee;
+  --paginator-active: #111111;
+
+  /* Typography Stacks */
+  --font-serif: "biaodian", "LM-Roman-10", "Songti TC", "Songti SC", "Noto Serif CJK TC", "STSong", Georgia, serif;
+  --font-cjk: "Songti TC", "Noto Serif TC", "Songti SC", "PMingLiU", serif;
+  --font-ui: "Montserrat", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "LM-Mono-10", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Measure & Spacing */
+  --shell-width: 820px;
+  --measure: 44rem;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 56px;
+}
+
+/* Explicit Dark Theme (toggled via JS) */
+:root[data-theme="dark"] {
+  --bg: #1c1e24;
+  --bg-subtle: #23262e;
+  --bg-quote: #23262e;
+  --bg-header: rgba(28, 30, 36, 0.86);
+  --bg-code: #15171c;
+  --bg-zebra-even: #1c1e24;
+  --bg-zebra-odd: #21242c;
+
+  --ink: #f1f3f5;
+  --ink-body: #dadde3;
+  --ink-secondary: #b0b5bf;
+  --ink-muted: #8f96a3;
+  --ink-refer: #cbd2e0;
+
+  --border: #363a45;
+  --border-subtle: #2b2e37;
+  --border-strong: #d4d8e0;
+  --border-code: #2c303a;
+
+  --link: #7ab3ef;
+  --link-hover: #a1cbf7;
+  --hashtag: #9fa6b5;
+  --paginator-inactive: #343844;
+  --paginator-active: #f1f3f5;
+}
+
+/* System Dark Mode fallback before JS hydration */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1e24;
+    --bg-subtle: #23262e;
+    --bg-quote: #23262e;
+    --bg-header: rgba(28, 30, 36, 0.86);
+    --bg-code: #15171c;
+    --bg-zebra-even: #1c1e24;
+    --bg-zebra-odd: #21242c;
+
+    --ink: #f1f3f5;
+    --ink-body: #dadde3;
+    --ink-secondary: #b0b5bf;
+    --ink-muted: #8f96a3;
+    --ink-refer: #cbd2e0;
+
+    --border: #363a45;
+    --border-subtle: #2b2e37;
+    --border-strong: #d4d8e0;
+    --border-code: #2c303a;
+
+    --link: #7ab3ef;
+    --link-hover: #a1cbf7;
+    --hashtag: #9fa6b5;
+    --paginator-inactive: #343844;
+    --paginator-active: #f1f3f5;
+  }
+}

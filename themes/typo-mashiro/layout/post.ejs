@@ -1,0 +1,65 @@
+<%
+  var useTitleNum =
+    theme.title_number === 'all' ||
+    (theme.title_number === 'config' && (page.title_number === true || page['title-number'] === true));
+%>
+<article class="article-wrap" data-ud-check="primary-content" itemscope itemtype="https://schema.org/ScholarlyArticle">
+  <header class="article-header">
+    <div class="article-kicker">
+      <% if (page.number) { %>
+      <span>Project <%= page.number %></span>
+      <% } %>
+      <% if (page.category_label) { %>
+      <span class="post-badge"><%= page.category_label %></span>
+      <% } %>
+      <% if (page.status && page.status !== page.category_label) { %>
+      <span><%= page.status %></span>
+      <% } %>
+      <% if (page.role) { %>
+      <span>&middot; <%= page.role %></span>
+      <% } %>
+    </div>
+
+    <h1 class="article-title" itemprop="headline"><%= page.title %></h1>
+
+    <% if (page.subtitle) { %>
+    <p class="article-subtitle"><%= page.subtitle %></p>
+    <% } %>
+
+    <div class="post-meta">
+      <time datetime="<%= date_xml(page.date) %>" itemprop="datePublished"><%= date(page.date, 'YYYY MMMM D') %></time>
+      <% if (page.categories && page.categories.length) { %>
+      <span>&middot;</span>
+      <% page.categories.forEach(function (cat, idx) { %>
+        <a href="<%- url_for(cat.path) %>"><%= cat.name %></a><%= idx < page.categories.length - 1 ? ', ' : '' %>
+      <% }) %>
+      <% } %>
+      <% if (page.tags && page.tags.length) { %>
+      <div class="post-tags">
+        <% page.tags.forEach(function (tag) { %>
+        <a class="tag-item" href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+  </header>
+
+  <%- partial('_partial/toc') %>
+
+  <div class="article-entry<%= useTitleNum ? ' article-with-titlenum' : '' %>" itemprop="articleBody">
+    <%- page.content %>
+  </div>
+
+  <footer class="article-footer">
+    <div>
+      <% if (page.updated && date(page.updated, 'YYYY.MM.DD') !== date(page.date, 'YYYY.MM.DD')) { %>
+      Updated <%= date(page.updated, 'YYYY.MM.DD') %>
+      <% } else { %>
+      Filed under <%= (page.categories && page.categories.length) ? page.categories.map(function (c) { return c.name; }).join(', ') : 'Archive' %>
+      <% } %>
+    </div>
+    <a href="<%- url_for('/research/') %>">&larr; Back to Research</a>
+  </footer>
+
+  <%- partial('_partial/post-nav') %>
+</article>

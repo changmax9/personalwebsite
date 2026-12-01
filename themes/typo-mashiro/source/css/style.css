@@ -1,0 +1,895 @@
+@charset "utf-8";
+
+/* ==========================================================================
+ * Base Reset & Shell Layout (Typo minimalist shell + Mashiro academic rhythm)
+ * ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  font-feature-settings: "liga" 1, "kern" 1;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--ink-body);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.72;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  text-decoration-skip-ink: auto;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+img, picture {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+}
+
+.shell-inner {
+  width: 100%;
+  max-width: var(--shell-width);
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 40px);
+  padding-right: clamp(20px, 5vw, 40px);
+}
+
+/* ==========================================================================
+ * Sticky Minimalist Header (Typo hairline + Mashiro frosted glass)
+ * ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-header);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.site-brand:hover {
+  opacity: 0.78;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.brand-cjk {
+  font-family: var(--font-cjk);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 18px;
+}
+
+.nav-link {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  padding: 6px 2px 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .icon-moon {
+    display: none;
+  }
+}
+
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px clamp(20px, 5vw, 40px) 20px;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border-bottom: none;
+  }
+
+  .nav-link.is-active {
+    font-weight: 600;
+  }
+}
+
+/* ==========================================================================
+ * Main Content Container
+ * ========================================================================== */
+.site-main {
+  flex: 1 0 auto;
+  padding-top: 44px;
+  padding-bottom: 64px;
+}
+
+/* ==========================================================================
+ * Home Scholar Masthead (Mashiro title monograph + Typo restraint)
+ * ========================================================================== */
+.masthead {
+  padding-bottom: 36px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.masthead-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.masthead-title {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.masthead-names {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+
+.masthead-names .cjk-name {
+  font-family: var(--font-cjk);
+}
+
+.masthead-meta {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.masthead-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  margin-bottom: 26px;
+}
+
+.masthead-links a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+
+.masthead-links a:hover {
+  color: var(--link);
+  border-bottom-color: var(--link);
+}
+
+.masthead-epigraph {
+  margin-top: 4px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--border-strong);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+/* ==========================================================================
+ * Home Editorial Sections (About, Intellectual Positioning, Research, News)
+ * ========================================================================== */
+.home-section {
+  margin-bottom: 48px;
+  padding-bottom: 44px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.home-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.section-title::before {
+  content: "⌗";
+  color: var(--hashtag);
+  margin-right: 8px;
+  font-weight: 400;
+  font-size: 0.92em;
+}
+
+.section-more {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.section-more:hover {
+  color: var(--ink);
+}
+
+.bio-prose p {
+  margin-bottom: 1em;
+  max-width: 68ch;
+  color: var(--ink-body);
+}
+
+.bio-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Intellectual Positioning Strip & Dual Lenses */
+.intersections-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.intersection-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.lenses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 20px;
+}
+
+@media (max-width: 660px) {
+  .lenses-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.lens-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.lens-name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.lens-premise {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.lens-areas {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+ * Post Stream (Typo dashed items, { Read More } brackets, ⌗ tags)
+ * ========================================================================== */
+.post-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-item {
+  width: 100%;
+  padding-bottom: 34px;
+  margin-bottom: 34px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.post-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.post-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.post-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-radius: 2px;
+}
+
+.post-item-title {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.post-item-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.post-item-summary {
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  margin-bottom: 12px;
+  max-width: 68ch;
+}
+
+/* Typo signature curly-brace read-more animation */
+.read-more {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0 4px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.read-more::before,
+.read-more::after {
+  display: inline-block;
+  color: var(--ink-muted);
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.read-more::before {
+  content: "{ ";
+}
+
+.read-more::after {
+  content: " }";
+}
+
+.read-more:hover::before {
+  transform: translateX(-3px);
+  color: var(--ink);
+}
+
+.read-more:hover::after {
+  transform: translateX(3px);
+  color: var(--ink);
+}
+
+.post-item-extra,
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.tag-item {
+  color: var(--ink-muted);
+}
+
+.tag-item::before {
+  content: "⌗";
+  color: var(--hashtag);
+  margin-right: 2px;
+}
+
+a.tag-item:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+ * News & Dotted Leader List (Mashiro archive-article-line motif)
+ * ========================================================================== */
+.leader-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.leader-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 6px;
+}
+
+.leader-row:nth-child(odd) {
+  background-color: var(--bg-zebra-odd);
+}
+
+.leader-row:nth-child(even) {
+  background-color: var(--bg-zebra-even);
+}
+
+.leader-date {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.leader-text {
+  color: var(--ink-body);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+ * Archives / Categories / Tags (Mashiro dotted leader + Typo zebra striping)
+ * ========================================================================== */
+.page-banner {
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-banner-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.page-banner-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.page-banner-desc {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+.archive-year-block {
+  margin-bottom: 36px;
+}
+
+.archive-year-heading {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-strong);
+  display: inline-block;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 10px;
+  transition: background-color 0.15s ease;
+}
+
+.archive-row:nth-child(odd) {
+  background-color: var(--bg-zebra-odd);
+}
+
+.archive-row:nth-child(even) {
+  background-color: var(--bg-zebra-even);
+}
+
+.archive-row-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 1;
+}
+
+.archive-row-title:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.archive-row-line {
+  flex: 1 1 24px;
+  min-width: 16px;
+  border-bottom: 1px dashed var(--border);
+  transform: translateY(-4px);
+}
+
+.archive-row-date {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .archive-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .archive-row-line {
+    display: none;
+  }
+}
+
+.taxonomy-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 32px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.taxonomy-cloud a {
+  color: var(--ink-secondary);
+}
+
+.taxonomy-cloud a:hover,
+.taxonomy-cloud a.is-current {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+ * Paginator (Typo underline-tab paginator)
+ * ========================================================================== */
+.paginator {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  margin: 40px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.paginator .page-number,
+.paginator .extend,
+.paginator .space {
+  display: inline-block;
+  padding: 8px 14px;
+  border-bottom: 2px solid var(--paginator-inactive);
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.paginator a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--paginator-active);
+}
+
+.paginator .current {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--paginator-active);
+}
+
+/* ==========================================================================
+ * Footer (Typo centered restraint)
+ * ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 28px 0 36px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.footer-links a {
+  color: var(--ink-muted);
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.footer-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+ * 404 Page (Mashiro centered academic 404)
+ * ========================================================================== */
+.not-found {
+  text-align: center;
+  padding: 72px 0;
+}
+
+.not-found-code {
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.not-found-msg {
+  color: var(--ink-secondary);
+  margin-bottom: 24px;
+}

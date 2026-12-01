@@ -1,0 +1,73 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <%
+    var pageTitle = page.title || '';
+    if (is_archive()) {
+      pageTitle = __('archive_a');
+      if (is_month()) {
+        pageTitle += ': ' + page.year + '/' + page.month;
+      } else if (is_year()) {
+        pageTitle += ': ' + page.year;
+      }
+    } else if (is_category()) {
+      pageTitle = __('category') + ': ' + page.category;
+    } else if (is_tag()) {
+      pageTitle = __('tag') + ': ' + page.tag;
+    }
+    var siteTitle = theme.title || config.title;
+  %>
+  <title><% if (pageTitle) { %><%= pageTitle %> | <% } %><%= siteTitle %></title>
+  <%
+    var metaDesc = page.description || '';
+    if (!metaDesc && page.summary) {
+      metaDesc = page.summary;
+    } else if (!metaDesc && !is_post() && config.description) {
+      metaDesc = config.description;
+    } else if (!metaDesc && page.excerpt) {
+      metaDesc = strip_html(page.excerpt).trim().slice(0, 160);
+    } else if (!metaDesc && page.content) {
+      metaDesc = strip_html(page.content).trim().replace(/\s+/g, ' ').slice(0, 160);
+    }
+  %>
+  <% if (metaDesc) { %>
+  <meta name="description" content="<%= metaDesc %>">
+  <% } %>
+  <% if (config.author) { %>
+  <meta name="author" content="<%= config.author %>">
+  <% } %>
+  <% if (theme.favicon) { %>
+  <link rel="icon" href="<%- url_for(theme.favicon) %>" type="image/svg+xml">
+  <% } %>
+  <% if (config.feed && config.feed.path) { %>
+  <link rel="alternate" type="application/atom+xml" title="<%= siteTitle %>" href="<%- url_for(config.feed.path) %>">
+  <% } else if (theme.rss) { %>
+  <link rel="alternate" type="application/atom+xml" title="<%= siteTitle %>" href="<%- url_for(theme.rss) %>">
+  <% } %>
+
+  <!-- Prevent theme flash on dark mode preference -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('typo-mashiro-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Optional UI/Code webfonts from Typo (falls back seamlessly to local LM-Mono-10 & system UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <% if (theme.math && theme.math.enable && theme.math.engine !== 'mathjax') { %>
+  <link rel="stylesheet" href="<%- url_for('/katex/katex.min.css') %>">
+  <% } %>
+
+  <%- css('css/tokens') %>
+  <%- css('css/style') %>
+  <%- css('css/article') %>
+  <%- css('css/highlight') %>
+</head>

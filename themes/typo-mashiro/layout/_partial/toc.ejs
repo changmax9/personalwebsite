@@ -1,0 +1,14 @@
+<%
+  var tocEnabled = theme.toc && theme.toc.enable;
+  var showToc = tocEnabled && (
+    page.toc === true ||
+    (theme.toc.default === true && page.toc !== false && is_post())
+  );
+  var tocHtml = showToc ? toc(page.content, { max_depth: 4, min_depth: 2, list_number: true }) : '';
+%>
+<% if (tocHtml && tocHtml.trim().length > 0) { %>
+<nav id="article-toc" aria-label="<%= __('toc') %>">
+  <div class="toc-title"><%= __('toc') %></div>
+  <%- tocHtml %>
+</nav>
+<% } %>

@@ -1,0 +1,26 @@
+<footer class="site-footer" data-ud-check="footer">
+  <div class="shell-inner footer-inner">
+    <% if (theme.masthead && theme.masthead.links && theme.masthead.links.length) { %>
+    <div class="footer-links">
+      <% theme.masthead.links.forEach(function (item) { %>
+      <a href="<%= item.href %>"<% if (/^https?:\/\//.test(item.href)) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= item.label %></a>
+      <% }) %>
+      <% if (theme.rss) { %>
+      <a href="<%- url_for(theme.rss) %>">RSS</a>
+      <% } %>
+    </div>
+    <% } %>
+
+    <% if (theme.copyright) { %>
+    <div>&copy; <%= theme.copyright %></div>
+    <% } %>
+
+    <% if (theme.footer_note || theme.last_updated) { %>
+    <div class="footer-meta">
+      <% if (theme.footer_note) { %><%= theme.footer_note %><% } %>
+      <% if (theme.footer_note && theme.last_updated) { %> &middot; <% } %>
+      <% if (theme.last_updated) { %>Updated <%= theme.last_updated %><% } %>
+    </div>
+    <% } %>
+  </div>
+</footer>

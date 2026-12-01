@@ -1,0 +1,33 @@
+{
+  "name": "max-chang-personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal academic website of Max Chang (Man Ching Chang), powered by Hexo with the merged typo-mashiro theme.",
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "dev": "hexo server",
+    "server": "hexo server",
+    "deploy": "hexo deploy"
+  },
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^4.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-markdown-it": "^7.1.1",
+    "hexo-server": "^3.0.0",
+    "katex": "^0.19.1",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-texmath": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

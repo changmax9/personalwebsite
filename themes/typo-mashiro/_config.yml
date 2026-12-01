@@ -1,0 +1,44 @@
+# Default configuration for hexo-theme-typo-mashiro
+# Override in site root _config.typo-mashiro.yml
+
+title: typo-mashiro
+chinese_name: ""
+favicon: /favicon.svg
+
+# Define menu in site root _config.typo-mashiro.yml to preserve exact ordering
+# menu:
+#   Home: /
+#   Archives: /archives/
+
+rss: /atom.xml
+
+masthead:
+  enable: false
+
+# Mashiro academic options
+title_number: config # all | config | none
+blockquote: italic   # italic | grey
+
+toc:
+  enable: true
+  default: false
+
+math:
+  enable: true
+  engine: katex # katex | mathjax
+
+biaodian:
+  enable: true
+
+lightbox:
+  enable: true
+
+excerpt_link: Read More
+
+dark_mode:
+  enable: true
+  toggle: true
+
+copyright: "2026 typo-mashiro"
+last_updated: ""
+footer_note: ""

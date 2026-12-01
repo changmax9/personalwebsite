@@ -1,0 +1,79 @@
+# Theme Configuration for typo-mashiro
+# Merges hexo-theme-mashiro (CTeX/LaTeX academic typography core)
+# with hexo-theme-typo (minimalist modern shell, dark mode, & editorial accents)
+
+# Site Identity
+title: Max Chang
+chinese_name: 張文正
+favicon: /favicon.svg
+
+# Navigation (single-row minimalist header)
+menu:
+  Home: /
+  Research: /research/
+  Writing: /writing/
+  Background: /background/
+  Archives: /archives/
+  Contact: /contact/
+
+# RSS
+rss: /atom.xml
+
+# Author Masthead (shown on Home page)
+masthead:
+  enable: true
+  name: Max Chang
+  full_name: Man Ching Chang
+  chinese_name: 張文正
+  role: Student interested in Philosophy & Psychology
+  institution: Shanghai High School International Division (SHSID)
+  graduation: Expected Graduation · June 2027
+  location: Shanghai, China
+  epigraph: "I am interested not only in what people believe, but also in why they believe it, how those beliefs are formed, and whether the reasons behind them are sufficient."
+  secondary_epigraph: "Understanding how people think is only part of the question. I am equally interested in whether the way we arrive at our beliefs gives us good reasons to trust them."
+  links:
+    - label: Email
+      href: mailto:changmax2009@gmail.com
+    - label: GitHub
+      href: https://github.com/changmax9
+    - label: LinkedIn
+      href: https://www.linkedin.com/in/manchingchang
+
+# Academic Core (from hexo-theme-mashiro)
+# title-number: all | config | none
+title_number: config
+
+# blockquote: italic | grey
+blockquote: italic
+
+# Table of Contents
+toc:
+  enable: true
+  default: false
+
+# Math rendering (katex is rendered at build time with local CSS/fonts;
+# set engine: mathjax to use client-side MathJax instead)
+math:
+  enable: true
+  engine: katex
+
+# CJK punctuation compression (inspired by mashiro biaodian)
+biaodian:
+  enable: true
+
+# Lightbox image zoom & automatic captions (vanilla JS replacement for mashiro fancybox)
+lightbox:
+  enable: true
+
+# Excerpt button text
+excerpt_link: Read More
+
+# Dark mode (follows prefers-color-scheme automatically + manual toggle button)
+dark_mode:
+  enable: true
+  toggle: true
+
+# Footer
+copyright: "2026 Max Chang (Man Ching Chang)"
+last_updated: "December 2026"
+footer_note: "Shanghai High School International Division · Philosophy & Psychology"

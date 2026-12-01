@@ -1,0 +1,157 @@
+<%
+  var homeData = (site.data && site.data.home) ? site.data.home : null;
+  var showIntro = (!page.current || page.current === 1);
+%>
+
+<% if (showIntro && theme.masthead && theme.masthead.enable) { %>
+<section class="masthead" data-ud-check="hero">
+  <% if (theme.masthead.location || theme.masthead.graduation) { %>
+  <div class="masthead-kicker">
+    <%= [theme.masthead.location, theme.masthead.graduation].filter(Boolean).join(' · ') %>
+  </div>
+  <% } %>
+
+  <h1 class="masthead-title"><%= theme.masthead.name || config.title %></h1>
+
+  <% if (theme.masthead.full_name || theme.masthead.chinese_name) { %>
+  <div class="masthead-names">
+    <% if (theme.masthead.full_name) { %><%= theme.masthead.full_name %><% } %>
+    <% if (theme.masthead.full_name && theme.masthead.chinese_name) { %> &middot; <% } %>
+    <% if (theme.masthead.chinese_name) { %><span class="cjk-name"><%= theme.masthead.chinese_name %></span><% } %>
+  </div>
+  <% } %>
+
+  <% if (theme.masthead.role || theme.masthead.institution) { %>
+  <div class="masthead-meta">
+    <% if (theme.masthead.role) { %><div><%= theme.masthead.role %></div><% } %>
+    <% if (theme.masthead.institution) { %><div><%= theme.masthead.institution %></div><% } %>
+  </div>
+  <% } %>
+
+  <% if (theme.masthead.links && theme.masthead.links.length) { %>
+  <div class="masthead-links">
+    <% theme.masthead.links.forEach(function (item) { %>
+    <a href="<%= item.href %>"<% if (/^https?:\/\//.test(item.href)) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= item.label %></a>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <% if (theme.masthead.epigraph) { %>
+  <blockquote class="masthead-epigraph">
+    &ldquo;<%= theme.masthead.epigraph %>&rdquo;
+  </blockquote>
+  <% } %>
+</section>
+<% } %>
+
+<% if (showIntro && homeData && homeData.bio && homeData.bio.length) { %>
+<section class="home-section" data-ud-check="about">
+  <div class="section-heading">
+    <h2 class="section-title"><%= homeData.about_title || 'About' %></h2>
+    <a class="section-more" href="<%- url_for('/background/') %>">Background &rarr;</a>
+  </div>
+  <div class="bio-prose">
+    <% homeData.bio.forEach(function (para) { %>
+    <p><%- para %></p>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (showIntro && homeData && homeData.inquiry) { %>
+<section class="home-section" data-ud-check="inquiry">
+  <div class="section-heading">
+    <h2 class="section-title"><%= homeData.inquiry.title %></h2>
+    <a class="section-more" href="<%- url_for('/research/') %>">All Inquiries &rarr;</a>
+  </div>
+  <div class="bio-prose">
+    <p><%= homeData.inquiry.intro %></p>
+  </div>
+
+  <% if (homeData.inquiry.intersections && homeData.inquiry.intersections.length) { %>
+  <div class="intersections-row" aria-label="Interdisciplinary intersections">
+    <% homeData.inquiry.intersections.forEach(function (item) { %>
+    <span class="intersection-chip"><%= item %></span>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <% if (homeData.inquiry.lenses && homeData.inquiry.lenses.length) { %>
+  <div class="lenses-grid">
+    <% homeData.inquiry.lenses.forEach(function (lens) { %>
+    <div class="lens-col">
+      <div class="lens-kicker"><%= lens.question_type %></div>
+      <h3 class="lens-name"><%= lens.discipline %></h3>
+      <p class="lens-premise"><%= lens.premise %></p>
+      <div class="lens-areas"><%= lens.areas.join(' · ') %></div>
+    </div>
+    <% }) %>
+  </div>
+  <% } %>
+</section>
+<% } %>
+
+<section class="home-section" data-ud-check="posts">
+  <div class="section-heading">
+    <h2 class="section-title"><%= (homeData && homeData.posts_title) || 'Research & Writing' %></h2>
+    <a class="section-more" href="<%- url_for('/archives/') %>">Archives &rarr;</a>
+  </div>
+
+  <div class="post-list">
+    <% page.posts.each(function (post) { %>
+    <article class="post-item">
+      <div class="post-item-top">
+        <% if (post.number) { %>
+        <span>No. <%= post.number %></span>
+        <% } %>
+        <% if (post.category_label || post.status) { %>
+        <span class="post-badge"><%= post.category_label || post.status %></span>
+        <% } %>
+        <% if (post.status && post.category_label && post.status !== post.category_label) { %>
+        <span><%= post.status %></span>
+        <% } %>
+      </div>
+
+      <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+
+      <div class="post-item-summary">
+        <%
+          var rawSummary = post.summary || strip_html(post.excerpt || post.content).replace(/\s+/g, ' ').trim();
+          var shortSummary = rawSummary.length > 260 ? rawSummary.slice(0, 260).trim() + '…' : rawSummary;
+        %>
+        <%= shortSummary %>
+        <a class="read-more" href="<%- url_for(post.path) %>"><%= theme.excerpt_link || __('read_more') %></a>
+      </div>
+
+      <div class="post-item-extra">
+        <time class="date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, config.date_format || 'YYYY.MM.DD') %></time>
+        <% if (post.tags && post.tags.length) { %>
+        <div class="post-tags">
+          <% post.tags.forEach(function (tag) { %>
+          <a class="tag-item" href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+
+  <%- partial('_partial/paginator') %>
+</section>
+
+<% if (showIntro && homeData && homeData.news && homeData.news.length) { %>
+<section class="home-section" data-ud-check="news">
+  <div class="section-heading">
+    <h2 class="section-title"><%= homeData.news_title || 'News & Updates' %></h2>
+  </div>
+  <ul class="leader-list">
+    <% homeData.news.forEach(function (entry) { %>
+    <li class="leader-row">
+      <span class="leader-date"><%= entry.date %></span>
+      <span class="leader-text"><%= entry.content %></span>
+    </li>
+    <% }) %>
+  </ul>
+</section>
+<% } %>

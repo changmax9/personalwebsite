@@ -1,0 +1,22 @@
+<%
+  var useTitleNum =
+    theme.title_number === 'all' ||
+    (theme.title_number === 'config' && (page.title_number === true || page['title-number'] === true));
+%>
+<article class="article-wrap" data-ud-check="primary-content">
+  <header class="page-banner">
+    <% if (page.kicker) { %>
+    <div class="page-banner-kicker"><%= page.kicker %></div>
+    <% } %>
+    <h1 class="page-banner-title"><%= page.title %></h1>
+    <% if (page.description) { %>
+    <p class="page-banner-desc"><%= page.description %></p>
+    <% } %>
+  </header>
+
+  <%- partial('_partial/toc') %>
+
+  <div class="article-entry<%= useTitleNum ? ' article-with-titlenum' : '' %>">
+    <%- page.content %>
+  </div>
+</article>

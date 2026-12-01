@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'en' %>">
+<%- partial('_partial/head') %>
+<%
+  var bqMode = theme.blockquote === 'grey' ? 'blockquote-grey' : 'blockquote-italic';
+  var lightboxAttr = (theme.lightbox && theme.lightbox.enable === false) ? 'false' : 'true';
+%>
+<body class="<%= bqMode %>" data-lightbox="<%= lightboxAttr %>">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <%- partial('_partial/header') %>
+  <main id="main-content" class="site-main">
+    <div class="shell-inner">
+      <%- body %>
+    </div>
+  </main>
+  <%- partial('_partial/footer') %>
+  <%- js('js/main') %>
+  <% if (theme.math && theme.math.enable && theme.math.engine === 'mathjax') { %>
+  <script>
+    window.MathJax = {
+      options: { enableMenu: false },
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <% } %>
+</body>
+</html>

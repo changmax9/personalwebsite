@@ -1,0 +1,58 @@
+<header class="site-header" data-ud-check="navigation">
+  <div class="shell-inner header-bar">
+    <a class="site-brand" href="<%- url_for('/') %>">
+      <span class="brand-wordmark"><%= theme.title || config.title %></span>
+      <% if (theme.chinese_name) { %>
+      <span class="brand-cjk"><%= theme.chinese_name %></span>
+      <% } %>
+    </a>
+
+    <div class="header-right">
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <%
+            var menuItems = theme.menu || { Home: '/', Archives: '/archives/' };
+            var currentPath = '/' + (page.path || '').replace(/^\/+/, '').replace(/index\.html$/, '');
+            for (var label in menuItems) {
+              var rawHref = menuItems[label];
+              var normHref = rawHref === '/' ? '/' : ('/' + rawHref.replace(/^\/+/, '').replace(/\/?$/, '/'));
+              var active = false;
+              if (normHref === '/') {
+                active = is_home();
+              } else if (normHref === '/archives/') {
+                active = is_archive() || is_category() || is_tag();
+              } else {
+                active = currentPath.indexOf(normHref) === 0;
+              }
+          %>
+          <li>
+            <a class="nav-link<%= active ? ' is-active' : '' %>" href="<%- url_for(rawHref) %>"<%- active ? ' aria-current="page"' : '' %>><%= label %></a>
+          </li>
+          <% } %>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <% if (!theme.dark_mode || theme.dark_mode.toggle !== false) { %>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="<%= __('toggle_theme') %>" title="<%= __('toggle_theme') %>">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <% } %>
+
+        <button id="nav-toggle" type="button" class="icon-btn nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="<%= __('menu') %>">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
