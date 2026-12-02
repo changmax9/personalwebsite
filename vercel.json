@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "printf '%s\\n' 'url: https://manchingchang.com' 'root: /' > _config.vercel.yml && npm run build -- --config _config.yml,_config.vercel.yml",
+  "outputDirectory": "public"
+}
