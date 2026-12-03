@@ -655,6 +655,7 @@ a.tag-item:hover {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--ink-muted);
+  min-width: 82px;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
