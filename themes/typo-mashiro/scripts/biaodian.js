@@ -6,13 +6,13 @@
  * so HTML attributes, code blocks, and math formulas are never corrupted.
  */
 function compressPunctuationInText(text) {
-  if (!/[，；！：、？（）《》「」『』【】。〈〉“”]/.test(text)) {
+  if (!/[，；！：、？（）《》「」『』【】。〈〉]/.test(text)) {
     return text;
   }
   return text
-    .replace(/([，；！：、？）》」』】（《「『【。〈〉“”]+)/g, '<span class="bd-box">$1</span>')
-    .replace(/(，|；|！|：|、|？|）|》|」|』|。|〉|】|”)/g, '<span class="bd bd-beg"><span class="bd-inner">$1</span></span>')
-    .replace(/(（|《|「|『|【|〈|“)/g, '<span class="bd bd-end"><span class="bd-inner">$1</span></span>');
+    .replace(/([，；！：、？）》」』】（《「『【。〈〉]+)/g, '<span class="bd-box">$1</span>')
+    .replace(/(，|；|！|：|、|？|）|》|」|』|。|〉|】)/g, '<span class="bd bd-beg"><span class="bd-inner">$1</span></span>')
+    .replace(/(（|《|「|『|【|〈)/g, '<span class="bd bd-end"><span class="bd-inner">$1</span></span>');
 }
 
 function processHtml(html) {

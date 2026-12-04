@@ -1,6 +1,12 @@
 <%
   var homeData = (site.data && site.data.home) ? site.data.home : null;
   var showIntro = (!page.current || page.current === 1);
+  var sortedPosts = page.posts.toArray().slice().sort(function (a, b) {
+    if (a.number && b.number) {
+      return String(a.number).localeCompare(String(b.number), undefined, { numeric: true });
+    }
+    return b.date - a.date;
+  });
 %>
 
 <% if (showIntro && theme.masthead && theme.masthead.enable) { %>
@@ -47,8 +53,8 @@
 <% if (showIntro && homeData && homeData.bio && homeData.bio.length) { %>
 <section class="home-section" data-ud-check="about">
   <div class="section-heading">
-    <h2 class="section-title"><%= homeData.about_title || 'About' %></h2>
-    <a class="section-more" href="<%- url_for('/background/') %>">Background &rarr;</a>
+    <h2 class="section-title"><%= homeData.about_title || 'Abstract' %></h2>
+    <a class="section-more" href="<%- url_for(homeData.about_more_href || '/background/') %>"><%= homeData.about_more_label || 'Background' %> &rarr;</a>
   </div>
   <div class="bio-prose">
     <% homeData.bio.forEach(function (para) { %>
@@ -58,45 +64,77 @@
 </section>
 <% } %>
 
-<% if (showIntro && homeData && homeData.inquiry) { %>
+<% if (showIntro && homeData && homeData.inquiry && homeData.inquiry.pairs && homeData.inquiry.pairs.length) { %>
 <section class="home-section" data-ud-check="inquiry">
   <div class="section-heading">
-    <h2 class="section-title"><%= homeData.inquiry.title %></h2>
-    <a class="section-more" href="<%- url_for('/research/') %>">All Inquiries &rarr;</a>
-  </div>
-  <div class="bio-prose">
-    <p><%= homeData.inquiry.intro %></p>
+    <h2 class="section-title"><%= homeData.inquiry.title || 'Is / Ought' %></h2>
+    <a class="section-more" href="<%- url_for(homeData.inquiry.more_href || '/research/') %>"><%= homeData.inquiry.more_label || 'Research' %> &rarr;</a>
   </div>
 
-  <% if (homeData.inquiry.intersections && homeData.inquiry.intersections.length) { %>
-  <div class="intersections-row" aria-label="Interdisciplinary intersections">
-    <% homeData.inquiry.intersections.forEach(function (item) { %>
-    <span class="intersection-chip"><%= item %></span>
-    <% }) %>
-  </div>
+  <% if (homeData.inquiry.intro) { %>
+  <p class="ledger-intro"><%= homeData.inquiry.intro %></p>
   <% } %>
 
-  <% if (homeData.inquiry.lenses && homeData.inquiry.lenses.length) { %>
-  <div class="lenses-grid">
-    <% homeData.inquiry.lenses.forEach(function (lens) { %>
-    <div class="lens-col">
-      <div class="lens-kicker"><%= lens.question_type %></div>
-      <h3 class="lens-name"><%= lens.discipline %></h3>
-      <p class="lens-premise"><%= lens.premise %></p>
-      <div class="lens-areas"><%= lens.areas.join(' · ') %></div>
-    </div>
-    <% }) %>
-  </div>
-  <% } %>
+  <table class="is-ought-ledger">
+    <thead>
+      <tr>
+        <th scope="col" class="ledger-col-num">No.</th>
+        <th scope="col">
+          <span class="ledger-col-title"><%= homeData.inquiry.is_heading || 'How People Come to Believe' %></span>
+          <% if (homeData.inquiry.is_sub) { %>
+          <span class="ledger-col-sub"><%= homeData.inquiry.is_sub %></span>
+          <% } %>
+        </th>
+        <th scope="col">
+          <span class="ledger-col-title"><%= homeData.inquiry.ought_heading || 'Whether Those Beliefs Hold' %></span>
+          <% if (homeData.inquiry.ought_sub) { %>
+          <span class="ledger-col-sub"><%= homeData.inquiry.ought_sub %></span>
+          <% } %>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <% homeData.inquiry.pairs.forEach(function (pair) { %>
+      <tr>
+        <td class="ledger-num">
+          <% if (pair.href) { %>
+          <a class="ledger-num-link" href="<%- url_for(pair.href) %>" title="Project <%= pair.number %>"><%= pair.number %></a>
+          <% } else { %>
+          <span><%= pair.number %></span>
+          <% } %>
+        </td>
+        <td class="ledger-cell ledger-is" data-lens="<%= homeData.inquiry.is_sub || 'Psychology · Empirical' %>"><%- pair.is %></td>
+        <td class="ledger-cell ledger-ought" data-lens="<%= homeData.inquiry.ought_sub || 'Philosophy · Normative' %>"><%- pair.ought %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
 </section>
 <% } %>
 
 <section class="home-section" data-ud-check="posts">
   <div class="section-heading">
-    <h2 class="section-title"><%= (homeData && homeData.posts_title) || 'Research & Writing' %></h2>
-    <a class="section-more" href="<%- url_for('/archives/') %>">Archives &rarr;</a>
+    <h2 class="section-title"><%= (homeData && homeData.posts_title) || 'Selected Work' %></h2>
+    <a class="section-more" href="<%- url_for((homeData && homeData.posts_more_href) || '/research/') %>"><%= (homeData && homeData.posts_more_label) || 'Research' %> &rarr;</a>
   </div>
 
+  <% if (showIntro) { %>
+  <ol class="work-index">
+    <% sortedPosts.forEach(function (post, idx) {
+      var num = post.number || ('0' + (idx + 1)).slice(-2);
+      var stage = post.stage_short || (post.category_label ? post.category_label.split('/')[0].trim() : post.status);
+    %>
+    <li class="work-index-row">
+      <span class="work-index-num"><%= num %></span>
+      <a class="work-index-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+      <span class="work-index-line" aria-hidden="true"></span>
+      <span class="work-index-meta">
+        <% if (stage) { %><span class="work-index-stage"><%= stage %></span> &middot; <% } %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY') %></time>
+      </span>
+    </li>
+    <% }) %>
+  </ol>
+  <% } else { %>
   <div class="post-list">
     <% page.posts.each(function (post) { %>
     <article class="post-item">
@@ -107,35 +145,20 @@
         <% if (post.category_label || post.status) { %>
         <span class="post-badge"><%= post.category_label || post.status %></span>
         <% } %>
-        <% if (post.status && post.category_label && post.status !== post.category_label) { %>
-        <span><%= post.status %></span>
-        <% } %>
       </div>
-
       <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
-
       <div class="post-item-summary">
         <%
           var rawSummary = post.summary || strip_html(post.excerpt || post.content).replace(/\s+/g, ' ').trim();
-          var shortSummary = rawSummary.length > 260 ? rawSummary.slice(0, 260).trim() + '…' : rawSummary;
+          var shortSummary = rawSummary.length > 240 ? rawSummary.slice(0, 240).trim() + '…' : rawSummary;
         %>
         <%= shortSummary %>
         <a class="read-more" href="<%- url_for(post.path) %>"><%= theme.excerpt_link || __('read_more') %></a>
       </div>
-
-      <div class="post-item-extra">
-        <time class="date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, config.date_format || 'YYYY.MM.DD') %></time>
-        <% if (post.tags && post.tags.length) { %>
-        <div class="post-tags">
-          <% post.tags.forEach(function (tag) { %>
-          <a class="tag-item" href="<%- url_for(tag.path) %>"><%= tag.name %></a>
-          <% }) %>
-        </div>
-        <% } %>
-      </div>
     </article>
     <% }) %>
   </div>
+  <% } %>
 
   <%- partial('_partial/paginator') %>
 </section>
@@ -143,10 +166,13 @@
 <% if (showIntro && homeData && homeData.news && homeData.news.length) { %>
 <section class="home-section" data-ud-check="news">
   <div class="section-heading">
-    <h2 class="section-title"><%= homeData.news_title || 'News & Updates' %></h2>
+    <h2 class="section-title"><%= homeData.news_title || 'Recent' %></h2>
+    <% if (homeData.news_more_href) { %>
+    <a class="section-more" href="<%- url_for(homeData.news_more_href) %>"><%= homeData.news_more_label || 'Timeline' %> &rarr;</a>
+    <% } %>
   </div>
   <ul class="leader-list">
-    <% homeData.news.forEach(function (entry) { %>
+    <% homeData.news.slice(0, 4).forEach(function (entry) { %>
     <li class="leader-row">
       <span class="leader-date"><%= entry.date %></span>
       <span class="leader-text"><%= entry.content %></span>

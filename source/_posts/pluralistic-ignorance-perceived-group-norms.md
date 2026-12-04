@@ -3,6 +3,8 @@ title: "Pluralistic Ignorance and Perceived Group Norms"
 subtitle: "An exploratory survey examining the gap between private attitudes and perceived group consensus"
 date: 2026-05-12 10:00:00
 number: "03"
+stage_short: "Exploratory"
+method_note: "Local Survey (n = 25 / 40) · Social Psychology"
 status: "Exploratory Study"
 category_label: "Exploratory Study"
 title_number: true

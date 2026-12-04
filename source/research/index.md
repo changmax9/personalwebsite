@@ -1,46 +1,41 @@
 ---
 title: Research
-kicker: Inquiries & Dossiers
-description: Ongoing manuscripts, collaborative psychology projects, exploratory surveys, and small pilot studies investigating how individual cognition, social influence, and collective rationality intersect.
+kicker: Inquiries & Working Papers
+description: Working manuscripts, collaborative social psychology studies, exploratory surveys, and pilot exercises examining how beliefs form in social environments and when collective decisions are justified.
 date: 2026-12-01 09:00:00
 toc: false
+stages_heading: "Stage Key · Explicit Scope & Research Status"
+stages:
+  - label: Working Paper
+    desc: Active unpublished philosophical manuscript in drafting (not peer-reviewed).
+  - label: Collaborative
+    desc: Multi-researcher empirical study with shared design and ongoing analysis.
+  - label: Exploratory
+    desc: Small single-group survey surfacing questions rather than population claims.
+  - label: Pilot
+    desc: Classroom or small-group exercise testing an initial directional observation.
+show_dossiers: true
+dossiers_title: Project Dossiers
 ---
 
-<div class="editorial-note">
-<strong>Editorial Note:</strong> Work on this page is explicitly categorized by stage—distinguishing manuscripts in progress, collaborative projects, small exploratory studies, and pilot exercises from peer-reviewed publications.
-</div>
+## Open Questions
 
-## Index of Projects
+Questions currently guiding reading notes and future study designs beyond the four dossiers above:
 
-| No. | Project | Stage | Discipline |
-| :---: | :--- | :--- | :--- |
-| 01 | [Can Majority Rule Track Political Truth When Voters Disagree About Their Reasons?](../posts/majority-rule-political-truth/) | Working Paper · Manuscript in Progress | Political Epistemology |
-| 02 | [Adolescent Virtual Purchasing and Peer Influence](../posts/adolescent-virtual-purchasing-peer-influence/) | Collaborative Project · Research Lead / First Author | Social Psychology |
-| 03 | [Pluralistic Ignorance and Perceived Group Norms](../posts/pluralistic-ignorance-perceived-group-norms/) | Exploratory Study ($n = 25 / 40$) | Social Psychology |
-| 04 | [Civic Circle: Social Information and Individual Judgment](../posts/civic-circle-social-information-judgment/) | Pilot Experiment / Educational Research | Social Influence |
+- **Silent Disagreement & Norm Misperception:** Why do individuals publicly conform to norms they privately reject, and when do observers mistake reluctant compliance for genuine endorsement?
+- **Legitimacy Without Justification:** Can a democratic decision remain procedurally legitimate while failing to carry collective epistemic justification?
+- **Fragility of Divided Coalitions:** When voters converge on a policy for mutually incompatible premises, under what conditions does numerical majority lose truth-tracking weight?
+- **Memory, Framing & Everyday Judgment:** How do recognition cues and social framing interact before deliberate reasoning begins?
 
 ---
 
-## Guiding Questions Across Both Lenses
+## Thematic Tracks
 
-### Psychology — Empirical Inquiry
+| Discipline | Focus | Core Topics |
+| :--- | :--- | :--- |
+| [**Philosophy**](../categories/Philosophy/) | Normative inquiry into knowledge, testimony, collective justification, and democratic legitimacy. | Political Epistemology&nbsp;&middot; Social Epistemology&nbsp;&middot; Collective Rationality&nbsp;&middot; Democratic Theory |
+| [**Psychology**](../categories/Psychology/) | Empirical inquiry into conformity, group perception, social norms, and human judgment. | Social Influence&nbsp;&middot; Pluralistic Ignorance&nbsp;&middot; Conformity&nbsp;&middot; Adolescent Decision-Making |
 
-*Psychology helps me investigate how people actually think, perceive social norms, and respond to others in group environments.*
+---
 
-- Why do individuals conform to beliefs they do not personally hold?
-- How do perceived social norms differ from actual social attitudes?
-- Why do people sometimes misinterpret the opinions of others?
-- How does peer influence affect adolescent decision-making?
-- How does exposure to majority opinion influence individual judgments?
-- How do memory and recognition influence human behavior?
-
-### Philosophy — Normative Inquiry
-
-*Philosophy allows me to examine whether the reasoning behind individual beliefs and collective decisions is genuinely justified.*
-
-- When should we trust the testimony of others?
-- Can collective agreement provide evidence for the truth of a proposition?
-- Does majority support necessarily provide epistemic justification for a political decision?
-- How should we distinguish consensus from genuine agreement?
-- Can a democratic decision be procedurally legitimate but epistemically unjustified?
-- How do social structures influence what individuals consider rational or true?
+> Understanding how people think is only part of the question. I am equally interested in whether the way we arrive at our beliefs gives us good reasons to trust them.

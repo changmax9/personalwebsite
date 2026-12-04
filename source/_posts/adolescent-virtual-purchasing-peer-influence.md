@@ -3,6 +3,8 @@ title: "Adolescent Virtual Purchasing and Peer Influence"
 subtitle: "Social environments, perceived peer expectations, and digital consumption"
 date: 2026-08-20 10:00:00
 number: "02"
+stage_short: "Collaborative"
+method_note: "Research Lead / First Author · Social Psychology"
 status: "Ongoing Collaborative Research"
 category_label: "Collaborative Project"
 role: "Research Lead / First Author"

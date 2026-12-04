@@ -57,17 +57,40 @@
     })();
   </script>
 
-  <!-- Optional UI/Code webfonts from Typo (falls back seamlessly to local LM-Mono-10 & system UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <%
+    var pageHtml = page.content || '';
+    var needsItalicFont =
+      is_home() ||
+      Boolean(page.subtitle) ||
+      /<(em|i|cite|blockquote)\b|survey-figure-note/.test(pageHtml);
+    var needsMathCss =
+      theme.math &&
+      theme.math.enable &&
+      theme.math.engine !== 'mathjax' &&
+      (page.math === true || /\bkatex\b/.test(pageHtml));
+    var needsArticleCss = is_post() || (is_page() && page.layout !== '404');
+    var needsHighlightCss = /<(code|pre)\b|\bhighlight\b/.test(pageHtml);
+  %>
 
-  <% if (theme.math && theme.math.enable && theme.math.engine !== 'mathjax') { %>
+  <!-- Preload self-hosted above-the-fold WOFF2 fonts (same-origin, zero Google Fonts blocking) -->
+  <link rel="preload" href="<%- url_for('/fonts/lmroman10-regular.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="<%- url_for('/fonts/lmroman10-bold.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <% if (needsItalicFont) { %>
+  <link rel="preload" href="<%- url_for('/fonts/lmroman10-italic.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <% } %>
+  <link rel="preload" href="<%- url_for('/fonts/montserrat-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="<%- url_for('/fonts/jetbrains-mono-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+
+  <% if (needsMathCss) { %>
   <link rel="stylesheet" href="<%- url_for('/katex/katex.min.css') %>">
   <% } %>
 
   <%- css('css/tokens') %>
   <%- css('css/style') %>
+  <% if (needsArticleCss) { %>
   <%- css('css/article') %>
+  <% } %>
+  <% if (needsHighlightCss) { %>
   <%- css('css/highlight') %>
+  <% } %>
 </head>

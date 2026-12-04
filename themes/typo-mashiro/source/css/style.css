@@ -257,7 +257,7 @@ img, picture {
   display: none;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 640px) {
   .nav-toggle {
     display: inline-flex;
   }
@@ -490,70 +490,263 @@ img, picture {
   margin-bottom: 0;
 }
 
-/* Intellectual Positioning Strip & Dual Lenses */
-.intersections-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 24px;
-}
-
-.intersection-chip {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+/* ==========================================================================
+ * Is / Ought Paired Booktabs Ledger & Selected Work Index
+ * ========================================================================== */
+.ledger-intro {
   color: var(--ink-secondary);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 2px;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  margin-bottom: 20px;
 }
 
-.lenses-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-strong);
+.is-ought-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  font-size: 0.95rem;
+  line-height: 1.58;
+}
+
+.is-ought-ledger thead th {
+  text-align: left;
+  vertical-align: bottom;
+  padding: 11px 14px 10px;
   border-bottom: 1px solid var(--border-strong);
-  padding-bottom: 20px;
+  color: var(--ink);
+  font-weight: 700;
 }
 
-@media (max-width: 660px) {
-  .lenses-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
-.lens-kicker {
+.is-ought-ledger thead th.ledger-col-num {
+  width: 52px;
+  padding-left: 4px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
-  margin-bottom: 4px;
 }
 
-.lens-name {
+.ledger-col-title {
+  display: block;
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--ink);
-  margin-bottom: 8px;
 }
 
-.lens-premise {
-  font-size: 0.95rem;
-  color: var(--ink-secondary);
-  margin-bottom: 12px;
-  line-height: 1.6;
+.ledger-col-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
 }
 
-.lens-areas {
-  font-family: var(--font-ui);
+.is-ought-ledger tbody td {
+  vertical-align: top;
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-body);
+}
+
+.is-ought-ledger tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.is-ought-ledger td.ledger-num {
+  padding-left: 4px;
+  padding-right: 10px;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--ink-muted);
-  line-height: 1.6;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-num-link {
+  display: inline-block;
+  position: relative;
+  color: var(--link);
+  padding-bottom: 1px;
+}
+
+.ledger-num-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--link);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ledger-num-link:hover,
+.ledger-num-link:focus-visible {
+  color: var(--link-hover);
+}
+
+.ledger-num-link:hover::after,
+.ledger-num-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.is-ought-ledger td.ledger-ought {
+  border-left: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 640px) {
+  .is-ought-ledger,
+  .is-ought-ledger tbody,
+  .is-ought-ledger tr,
+  .is-ought-ledger td {
+    display: block;
+    width: 100%;
+  }
+
+  .is-ought-ledger thead {
+    display: none;
+  }
+
+  .is-ought-ledger tbody tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .is-ought-ledger tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .is-ought-ledger tbody td {
+    padding: 0;
+    border: none;
+  }
+
+  .is-ought-ledger td.ledger-num {
+    margin-bottom: 8px;
+  }
+
+  .is-ought-ledger td.ledger-num .ledger-num-link::before {
+    content: "No. ";
+  }
+
+  .is-ought-ledger td.ledger-cell::before {
+    content: attr(data-lens);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+
+  .is-ought-ledger td.ledger-ought {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-left: none;
+    border-top: 1px dashed var(--border-subtle);
+  }
+}
+
+/* Selected Work compact monograph index (Home) */
+.work-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.work-index-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.work-index-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.work-index-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  min-width: 24px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-index-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+  max-width: 52ch;
+  padding-bottom: 2px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 50% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color 0.2s ease, background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-index-title:hover,
+.work-index-title:focus-visible {
+  color: var(--link);
+  text-decoration: none;
+  background-size: 100% 1.5px;
+}
+
+.work-index-line {
+  flex: 1 1 40px;
+  min-width: 32px;
+  border-bottom: 1px dashed var(--border);
+  transform: translateY(-4px);
+}
+
+.work-index-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .work-index-row {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .work-index-title {
+    flex: 1 1 calc(100% - 40px);
+  }
+
+  .work-index-line {
+    display: none;
+  }
+
+  .work-index-meta {
+    padding-left: 34px;
+  }
 }
 
 /* ==========================================================================

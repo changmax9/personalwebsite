@@ -461,6 +461,179 @@
   color: var(--ink);
 }
 
+/* Research Stage Key (4-column booktabs legend replacing prose disclaimer) */
+.stage-legend {
+  margin: 0 0 36px;
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.stage-legend-header {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.stage-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stage-legend-item {
+  padding: 12px 14px;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stage-legend-item:last-child {
+  border-right: none;
+}
+
+.stage-legend-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stage-legend-desc {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 680px) {
+  .stage-legend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage-legend-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .stage-legend-item:nth-child(1),
+  .stage-legend-item:nth-child(2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 440px) {
+  .stage-legend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-legend-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .stage-legend-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Research Dossiers Section & Compact Definition Lists (Background) */
+.dossiers-section {
+  margin-bottom: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.dossiers-heading {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.dossiers-heading::before {
+  content: "⌗";
+  color: var(--hashtag);
+  font-weight: 400;
+  font-size: 0.88em;
+  margin-right: 8px;
+}
+
+.article-entry .profile-dl {
+  margin: 1.2em 0 1.4em;
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.article-entry .profile-dl-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 16px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.article-entry .profile-dl-row:last-child {
+  border-bottom: none;
+}
+
+.article-entry .profile-dl-term {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+
+.article-entry .profile-dl-val {
+  color: var(--ink-body);
+}
+
+@media (max-width: 520px) {
+  .article-entry .profile-dl-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.article-entry .coursework-line {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  margin-top: 0.6em;
+  text-align: left;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+.article-entry .coursework-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-right: 8px;
+}
+
+.article-entry ul.leader-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 1em 0 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.article-entry ul.leader-list > li.leader-row {
+  margin-bottom: 0;
+}
+
 /* ==========================================================================
  * Math Formulas (KaTeX / MathJax overflow protection, 1em Mashiro scale)
  * ========================================================================== */

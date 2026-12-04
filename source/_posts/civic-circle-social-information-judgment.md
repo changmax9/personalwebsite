@@ -3,6 +3,8 @@ title: "Civic Circle: Social Information and Individual Judgment"
 subtitle: "An exploratory educational pilot on reported polling information and opinion revision"
 date: 2025-11-18 10:00:00
 number: "04"
+stage_short: "Pilot"
+method_note: "Two-Group Educational Pilot · Social Influence"
 status: "Pilot Experiment"
 category_label: "Pilot Experiment / Educational Research"
 title_number: true

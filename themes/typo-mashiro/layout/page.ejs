@@ -2,6 +2,16 @@
   var useTitleNum =
     theme.title_number === 'all' ||
     (theme.title_number === 'config' && (page.title_number === true || page['title-number'] === true));
+
+  var dossierPosts = [];
+  if (page.show_dossiers && site && site.posts) {
+    dossierPosts = site.posts.toArray().slice().sort(function (a, b) {
+      if (a.number && b.number) {
+        return String(a.number).localeCompare(String(b.number), undefined, { numeric: true });
+      }
+      return b.date - a.date;
+    });
+  }
 %>
 <article class="article-wrap" data-ud-check="primary-content">
   <header class="page-banner">
@@ -13,6 +23,56 @@
     <p class="page-banner-desc"><%= page.description %></p>
     <% } %>
   </header>
+
+  <% if (page.stages && page.stages.length) { %>
+  <section class="stage-legend" aria-label="<%= page.stages_label || 'Research stage definitions' %>">
+    <div class="stage-legend-header"><%= page.stages_heading || 'Stage Key — Explicit Scope & Status' %></div>
+    <div class="stage-legend-grid">
+      <% page.stages.forEach(function (st) { %>
+      <div class="stage-legend-item">
+        <span class="stage-legend-name"><%= st.label %></span>
+        <span class="stage-legend-desc"><%= st.desc %></span>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (dossierPosts.length) { %>
+  <section class="dossiers-section" aria-label="<%= page.dossiers_title || 'Project Dossiers' %>">
+    <% if (page.dossiers_title) { %>
+    <h2 class="dossiers-heading"><%= page.dossiers_title %></h2>
+    <% } %>
+    <div class="post-list">
+      <% dossierPosts.forEach(function (post, idx) {
+        var num = post.number || ('0' + (idx + 1)).slice(-2);
+        var badge = post.stage_short || post.category_label || post.status;
+        var detail = post.method_note || ((post.status && post.status !== badge) ? post.status : '');
+        var rawSummary = post.summary || strip_html(post.excerpt || post.content).replace(/\s+/g, ' ').trim();
+        var shortSummary = rawSummary.length > 260 ? rawSummary.slice(0, 260).trim() + '…' : rawSummary;
+      %>
+      <article class="post-item">
+        <div class="post-item-top">
+          <span>No. <%= num %></span>
+          <% if (badge) { %>
+          <span class="post-badge"><%= badge %></span>
+          <% } %>
+          <% if (detail) { %>
+          <span><%= detail %></span>
+          <% } %>
+        </div>
+
+        <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+
+        <div class="post-item-summary">
+          <%= shortSummary %>
+          <a class="read-more" href="<%- url_for(post.path) %>"><%= theme.excerpt_link || __('read_more') %></a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
 
   <%- partial('_partial/toc') %>
 

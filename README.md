@@ -17,12 +17,11 @@ npm run clean    # Clear Hexo cache and ./public
 ## Content Structure
 
 - `_config.yml` — Site-level Hexo configuration (URL, permalinks, markdown-it + KaTeX, Atom RSS feed).
-- `_config.typo-mashiro.yml` — Theme settings (`menu`, `masthead`, `title_number`, `blockquote`, `toc`, `math`, `biaodian`, `dark_mode`, `copyright`).
-- `source/_data/home.yml` — Home page bio, Central Intellectual Positioning, lenses, and News & Updates.
-- `source/_posts/` — Research dossiers, working papers, essays, and notes (automatically indexed on Home, Archives, Categories, and Tags).
-- `source/research/index.md` — Research overview & guiding questions.
-- `source/writing/index.md` — Selected writing & thematic tracks.
-- `source/background/index.md` — Education, coursework, achievements, and Beyond Academics (music & conducting).
+- `_config.typo-mashiro.yml` — Theme settings (`menu`, `footer_archives`, `masthead`, `title_number`, `blockquote`, `toc`, `math`, `biaodian`, `dark_mode`, `copyright`).
+- `source/_data/home.yml` — Home page `Abstract`, `Is / Ought` paired-question ledger, `Selected Work`, and `Recent` updates.
+- `source/_posts/` — Research dossiers, working papers, essays, and notes (automatically indexed on Home, Research, Archives, Categories, and Tags).
+- `source/research/index.md` — Stage Key, automated project dossiers, open questions, and thematic tracks (`/writing/` redirects here).
+- `source/background/index.md` — Narrative biography, education & coursework, distinctions, music & collective practice, and full dated timeline.
 - `source/contact/index.md` — Correspondence & external links.
 - `source/404.md` — Custom 404 page.
 

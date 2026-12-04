@@ -3,6 +3,8 @@ title: "Can Majority Rule Track Political Truth When Voters Disagree About Their
 subtitle: "An inquiry into collective epistemic justification under reason-divergence"
 date: 2026-10-15 10:00:00
 number: "01"
+stage_short: "Working Paper"
+method_note: "Manuscript in Progress · Political Epistemology"
 status: "Manuscript in Progress"
 category_label: "Working Paper"
 title_number: true

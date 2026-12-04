@@ -19,6 +19,8 @@
               var active = false;
               if (normHref === '/') {
                 active = is_home();
+              } else if (normHref === '/research/') {
+                active = currentPath.indexOf(normHref) === 0 || is_post();
               } else if (normHref === '/archives/') {
                 active = is_archive() || is_category() || is_tag();
               } else {

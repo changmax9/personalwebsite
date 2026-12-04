@@ -1,10 +1,15 @@
 <footer class="site-footer" data-ud-check="footer">
   <div class="shell-inner footer-inner">
-    <% if (theme.masthead && theme.masthead.links && theme.masthead.links.length) { %>
+    <% if ((theme.masthead && theme.masthead.links && theme.masthead.links.length) || theme.footer_archives || theme.rss) { %>
     <div class="footer-links">
+      <% if (theme.masthead && theme.masthead.links) { %>
       <% theme.masthead.links.forEach(function (item) { %>
       <a href="<%= item.href %>"<% if (/^https?:\/\//.test(item.href)) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= item.label %></a>
       <% }) %>
+      <% } %>
+      <% if (theme.footer_archives) { %>
+      <a href="<%- url_for(theme.footer_archives) %>">Archives</a>
+      <% } %>
       <% if (theme.rss) { %>
       <a href="<%- url_for(theme.rss) %>">RSS</a>
       <% } %>

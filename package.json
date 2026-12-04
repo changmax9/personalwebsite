@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "hexo generate",
+    "build:cloudflare": "printf '%s\\n' 'url: https://manchingchang.com' 'root: /' > _config.cloudflare.yml && hexo clean && hexo generate --config _config.yml,_config.cloudflare.yml",
     "clean": "hexo clean",
     "dev": "hexo server",
     "server": "hexo server",

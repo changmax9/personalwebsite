@@ -7,14 +7,14 @@ title: Max Chang
 chinese_name: 張文正
 favicon: /favicon.svg
 
-# Navigation (single-row minimalist header)
+# Navigation (single-row minimalist header; brand wordmark returns Home)
 menu:
-  Home: /
   Research: /research/
-  Writing: /writing/
   Background: /background/
-  Archives: /archives/
   Contact: /contact/
+
+# Secondary index link in footer
+footer_archives: /archives/
 
 # RSS
 rss: /atom.xml
