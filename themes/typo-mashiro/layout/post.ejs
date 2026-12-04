@@ -7,16 +7,15 @@
   <header class="article-header">
     <div class="article-kicker">
       <% if (page.number) { %>
-      <span>Project <%= page.number %></span>
+      <span>No. <%= page.number %></span>
       <% } %>
-      <% if (page.category_label) { %>
-      <span class="post-badge"><%= page.category_label %></span>
+      <% if (page.stage_short || page.category_label) { %>
+      <span class="post-badge"><%= page.stage_short || page.category_label %></span>
       <% } %>
-      <% if (page.status && page.status !== page.category_label) { %>
+      <% if (page.method_note) { %>
+      <span><%= page.method_note %></span>
+      <% } else if (page.status && page.status !== page.category_label) { %>
       <span><%= page.status %></span>
-      <% } %>
-      <% if (page.role) { %>
-      <span>&middot; <%= page.role %></span>
       <% } %>
     </div>
 
@@ -27,17 +26,14 @@
     <% } %>
 
     <div class="post-meta">
-      <time datetime="<%= date_xml(page.date) %>" itemprop="datePublished"><%= date(page.date, 'YYYY MMMM D') %></time>
+      <time datetime="<%= date_xml(page.date) %>" itemprop="datePublished"><%= date(page.date, 'MMMM D, YYYY') %></time>
       <% if (page.categories && page.categories.length) { %>
-      <span>&middot;</span>
-      <% page.categories.forEach(function (cat, idx) { %>
-        <a href="<%- url_for(cat.path) %>"><%= cat.name %></a><%= idx < page.categories.length - 1 ? ', ' : '' %>
-      <% }) %>
+      <span class="post-meta-cats">in <% page.categories.forEach(function (cat, idx) { %><a href="<%- url_for(cat.path) %>"><%= cat.name %></a><%= idx < page.categories.length - 1 ? ', ' : '' %><% }) %></span>
       <% } %>
       <% if (page.tags && page.tags.length) { %>
       <div class="post-tags">
-        <% page.tags.forEach(function (tag) { %>
-        <a class="tag-item" href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+        <% page.tags.forEach(function (tag, idx) { %>
+        <span><a class="tag-item" href="<%- url_for(tag.path) %>"><%= tag.name %></a><%= idx < page.tags.length - 1 ? ',' : '' %></span>
         <% }) %>
       </div>
       <% } %>

@@ -1,6 +1,6 @@
 <footer class="site-footer" data-ud-check="footer">
   <div class="shell-inner footer-inner">
-    <% if ((theme.masthead && theme.masthead.links && theme.masthead.links.length) || theme.footer_archives || theme.rss) { %>
+    <% if ((theme.masthead && theme.masthead.links && theme.masthead.links.length) || theme.footer_archives) { %>
     <div class="footer-links">
       <% if (theme.masthead && theme.masthead.links) { %>
       <% theme.masthead.links.forEach(function (item) { %>
@@ -9,9 +9,6 @@
       <% } %>
       <% if (theme.footer_archives) { %>
       <a href="<%- url_for(theme.footer_archives) %>">Archives</a>
-      <% } %>
-      <% if (theme.rss) { %>
-      <a href="<%- url_for(theme.rss) %>">RSS</a>
       <% } %>
     </div>
     <% } %>
@@ -23,7 +20,7 @@
     <% if (theme.footer_note || theme.last_updated) { %>
     <div class="footer-meta">
       <% if (theme.footer_note) { %><%= theme.footer_note %><% } %>
-      <% if (theme.footer_note && theme.last_updated) { %> &middot; <% } %>
+      <% if (theme.footer_note && theme.last_updated) { %>, <% } %>
       <% if (theme.last_updated) { %>Updated <%= theme.last_updated %><% } %>
     </div>
     <% } %>

@@ -1,25 +1,36 @@
 # Home Page Structured Content — Max Chang Academic Website
 # Keeps personal copy cleanly separated from theme templates.
 
-about_title: Abstract
+about_title: About
 about_more_label: Background
 about_more_href: /background/
 bio:
-  - "Max Chang (Man Ching Chang) is a student at <strong>Shanghai High School International Division</strong> studying <strong>philosophy</strong> and <strong>psychology</strong>. His work connects empirical questions in social psychology—conformity, pluralistic ignorance, and perceived group norms—with normative questions in epistemology and political philosophy about when individual beliefs and collective decisions are genuinely justified. Beyond research, he conducts the student-founded SHS Youth Philharmonic Orchestra and studies music composition."
+  - "I am a high school student in Shanghai interested in philosophy and psychology. My work connects empirical questions about how people form beliefs and respond to group norms with normative questions about when collective agreement genuinely justifies a belief or political decision."
+  - "Outside of research, I founded and conduct the SHS Youth Philharmonic Orchestra and study music composition."
+
+featured:
+  section_title: Working Paper
+  more_label: All research
+  more_href: /research/
+  stage: Unpublished working paper
+  meta: Political epistemology, 2026
+  title: Can Majority Rule Track Political Truth When Voters Disagree About Their Reasons?
+  href: /posts/majority-rule-political-truth/
+  teaser: "Suppose 60 out of 100 voters favor building a nuclear power plant and 40 oppose it, while the 60 supporters back the proposal for different reasons: carbon emissions, jobs, or energy independence. This unpublished working manuscript asks whether agreeing on an outcome still provides collective epistemic justification when voters disagree about why."
 
 inquiry:
   title: Is / Ought
-  more_label: Research
+  more_label: All research
   more_href: /research/
-  intro: "Each inquiry pairs an empirical question about how beliefs form in social environments with a normative question about whether those beliefs and collective decisions hold up."
+  intro: "Each project pairs an empirical question about how beliefs form in social settings with a normative question about whether those beliefs and collective decisions hold up."
   is_heading: How People Come to Believe
-  is_sub: "Psychology · Empirical"
+  is_sub: "Psychology, empirical"
   ought_heading: Whether Those Beliefs Hold
-  ought_sub: "Philosophy · Normative"
+  ought_sub: "Philosophy, normative"
   pairs:
     - number: "01"
       href: /posts/majority-rule-political-truth/
-      is: "Why do voters converge on a shared outcome while holding divergent—or conformist—underlying reasons?"
+      is: "Why do voters converge on a shared outcome while holding different, or even conformist, underlying reasons?"
       ought: "Does majority support still provide epistemic justification for a political decision when reasons diverge?"
     - number: "02"
       href: /posts/adolescent-virtual-purchasing-peer-influence/
@@ -34,19 +45,15 @@ inquiry:
       is: "Does exposure to reported majority opinion prompt individuals to revise their stated judgments?"
       ought: "When does collective agreement or others' testimony count as genuine evidence for truth?"
 
-posts_title: Selected Work
-posts_more_label: All Dossiers
-posts_more_href: /research/
-
 news_title: Recent
-news_more_label: Full Timeline
+news_more_label: Timeline
 news_more_href: /background/#Timeline
 news:
   - date: "2026.10"
-    content: "Developing an ongoing working manuscript on majority rule and reason-divergence in political epistemology."
+    content: "Drafting an unpublished working manuscript on majority rule and reason-divergence in political epistemology."
   - date: "2026.08"
-    content: "Leading collaborative social psychology research into adolescent virtual purchasing and perceived peer norms."
+    content: "Leading a collaborative social psychology study on adolescent virtual purchasing and perceived peer norms."
   - date: "2026"
-    content: "Prepared and conducted Arturo Márquez's Danzón No. 2 with the SHS Youth Philharmonic Orchestra; serving as President of the SHS Composing Club."
+    content: "Prepared and conducted Arturo Márquez's <em>Danzón No. 2</em> with the SHS Youth Philharmonic Orchestra; serving as President of the SHS Composing Club."
   - date: "2025.07"
-    content: "Completed the 2-week High School Composition Intensive at Berklee College of Music & the Boston Conservatory at Berklee (Boston)."
+    content: "Completed the 2-week High School Composition Intensive at Berklee College of Music and the Boston Conservatory at Berklee."

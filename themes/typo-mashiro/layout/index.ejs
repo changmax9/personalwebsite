@@ -1,36 +1,35 @@
 <%
   var homeData = (site.data && site.data.home) ? site.data.home : null;
   var showIntro = (!page.current || page.current === 1);
-  var sortedPosts = page.posts.toArray().slice().sort(function (a, b) {
-    if (a.number && b.number) {
-      return String(a.number).localeCompare(String(b.number), undefined, { numeric: true });
-    }
-    return b.date - a.date;
+  var allPosts = (site && site.posts ? site.posts.toArray() : page.posts.toArray()).slice();
+  var postsByNumber = {};
+  var postsByPath = {};
+  allPosts.forEach(function (post) {
+    if (post.number) postsByNumber[String(post.number)] = post;
+    var normPath = '/' + String(post.path || '').replace(/^\/+/, '').replace(/index\.html$/, '');
+    postsByPath[normPath] = post;
   });
 %>
 
 <% if (showIntro && theme.masthead && theme.masthead.enable) { %>
 <section class="masthead" data-ud-check="hero">
-  <% if (theme.masthead.location || theme.masthead.graduation) { %>
-  <div class="masthead-kicker">
-    <%= [theme.masthead.location, theme.masthead.graduation].filter(Boolean).join(' · ') %>
-  </div>
-  <% } %>
-
   <h1 class="masthead-title"><%= theme.masthead.name || config.title %></h1>
 
   <% if (theme.masthead.full_name || theme.masthead.chinese_name) { %>
   <div class="masthead-names">
-    <% if (theme.masthead.full_name) { %><%= theme.masthead.full_name %><% } %>
-    <% if (theme.masthead.full_name && theme.masthead.chinese_name) { %> &middot; <% } %>
+    <% if (theme.masthead.full_name) { %><span><%= theme.masthead.full_name %></span><% } %>
     <% if (theme.masthead.chinese_name) { %><span class="cjk-name"><%= theme.masthead.chinese_name %></span><% } %>
   </div>
   <% } %>
 
-  <% if (theme.masthead.role || theme.masthead.institution) { %>
+  <% if (theme.masthead.affiliation || theme.masthead.role || theme.masthead.institution) { %>
   <div class="masthead-meta">
-    <% if (theme.masthead.role) { %><div><%= theme.masthead.role %></div><% } %>
-    <% if (theme.masthead.institution) { %><div><%= theme.masthead.institution %></div><% } %>
+    <% if (theme.masthead.affiliation) { %>
+      <div><%= theme.masthead.affiliation %></div>
+    <% } else { %>
+      <% if (theme.masthead.role) { %><div><%= theme.masthead.role %></div><% } %>
+      <% if (theme.masthead.institution) { %><div><%= theme.masthead.institution %></div><% } %>
+    <% } %>
   </div>
   <% } %>
 
@@ -41,19 +40,13 @@
     <% }) %>
   </div>
   <% } %>
-
-  <% if (theme.masthead.epigraph) { %>
-  <blockquote class="masthead-epigraph">
-    &ldquo;<%= theme.masthead.epigraph %>&rdquo;
-  </blockquote>
-  <% } %>
 </section>
 <% } %>
 
 <% if (showIntro && homeData && homeData.bio && homeData.bio.length) { %>
 <section class="home-section" data-ud-check="about">
   <div class="section-heading">
-    <h2 class="section-title"><%= homeData.about_title || 'Abstract' %></h2>
+    <h2 class="section-title"><%= homeData.about_title || 'About' %></h2>
     <a class="section-more" href="<%- url_for(homeData.about_more_href || '/background/') %>"><%= homeData.about_more_label || 'Background' %> &rarr;</a>
   </div>
   <div class="bio-prose">
@@ -64,77 +57,106 @@
 </section>
 <% } %>
 
-<% if (showIntro && homeData && homeData.inquiry && homeData.inquiry.pairs && homeData.inquiry.pairs.length) { %>
+<% if (showIntro && homeData && homeData.featured && homeData.featured.title) {
+  var feat = homeData.featured;
+%>
+<section class="home-section" data-ud-check="featured-paper">
+  <div class="section-heading">
+    <h2 class="section-title"><%= feat.section_title || 'Working Paper' %></h2>
+    <a class="section-more" href="<%- url_for(feat.more_href || '/research/') %>"><%= feat.more_label || 'All research' %> &rarr;</a>
+  </div>
+
+  <article class="featured-paper">
+    <div class="featured-paper-top">
+      <% if (feat.stage) { %>
+      <span class="post-badge"><%= feat.stage %></span>
+      <% } %>
+      <% if (feat.meta) { %>
+      <span class="featured-paper-meta"><%= feat.meta %></span>
+      <% } %>
+    </div>
+    <h3 class="featured-paper-heading">
+      <a class="featured-paper-link" href="<%- url_for(feat.href) %>"><%= feat.title %></a>
+    </h3>
+    <% if (feat.teaser) { %>
+    <p class="featured-paper-teaser"><%- feat.teaser %></p>
+    <% } %>
+  </article>
+</section>
+<% } %>
+
+<% if (showIntro && homeData && homeData.inquiry && homeData.inquiry.pairs && homeData.inquiry.pairs.length) {
+  var isLabel = homeData.inquiry.is_sub || 'Psychology, empirical';
+  var oughtLabel = homeData.inquiry.ought_sub || 'Philosophy, normative';
+%>
 <section class="home-section" data-ud-check="inquiry">
   <div class="section-heading">
     <h2 class="section-title"><%= homeData.inquiry.title || 'Is / Ought' %></h2>
-    <a class="section-more" href="<%- url_for(homeData.inquiry.more_href || '/research/') %>"><%= homeData.inquiry.more_label || 'Research' %> &rarr;</a>
+    <a class="section-more" href="<%- url_for(homeData.inquiry.more_href || '/research/') %>"><%= homeData.inquiry.more_label || 'All research' %> &rarr;</a>
   </div>
 
   <% if (homeData.inquiry.intro) { %>
   <p class="ledger-intro"><%= homeData.inquiry.intro %></p>
   <% } %>
 
-  <table class="is-ought-ledger">
-    <thead>
-      <tr>
-        <th scope="col" class="ledger-col-num">No.</th>
-        <th scope="col">
-          <span class="ledger-col-title"><%= homeData.inquiry.is_heading || 'How People Come to Believe' %></span>
-          <% if (homeData.inquiry.is_sub) { %>
-          <span class="ledger-col-sub"><%= homeData.inquiry.is_sub %></span>
+  <div class="is-ought-ledger">
+    <div class="ledger-columns-head" aria-hidden="true">
+      <div class="ledger-col-head">
+        <span class="ledger-col-title"><%= homeData.inquiry.is_heading || 'How People Come to Believe' %></span>
+        <span class="ledger-col-sub"><%= isLabel %></span>
+      </div>
+      <div class="ledger-col-head ledger-col-head-ought">
+        <span class="ledger-col-title"><%= homeData.inquiry.ought_heading || 'Whether Those Beliefs Hold' %></span>
+        <span class="ledger-col-sub"><%= oughtLabel %></span>
+      </div>
+    </div>
+
+    <ol class="is-ought-list">
+      <% homeData.inquiry.pairs.forEach(function (pair) {
+        var normHref = pair.href ? ('/' + String(pair.href).replace(/^\/+/, '').replace(/index\.html$/, '')) : '';
+        var matchedPost = (pair.number && postsByNumber[String(pair.number)]) || (normHref && postsByPath[normHref]) || null;
+        var itemTitle = (matchedPost && matchedPost.title) || pair.title || '';
+        var itemHref = matchedPost ? matchedPost.path : pair.href;
+        var itemStage = (matchedPost && matchedPost.stage_short) || pair.stage || '';
+        var itemYear = matchedPost ? date(matchedPost.date, 'YYYY') : (pair.year || '');
+        var itemMeta = [itemStage, itemYear].filter(Boolean).join(', ');
+      %>
+      <li class="ledger-entry">
+        <div class="ledger-entry-head">
+          <% if (pair.number) { %>
+          <span class="ledger-entry-num" aria-hidden="true"><%= pair.number %></span>
           <% } %>
-        </th>
-        <th scope="col">
-          <span class="ledger-col-title"><%= homeData.inquiry.ought_heading || 'Whether Those Beliefs Hold' %></span>
-          <% if (homeData.inquiry.ought_sub) { %>
-          <span class="ledger-col-sub"><%= homeData.inquiry.ought_sub %></span>
-          <% } %>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <% homeData.inquiry.pairs.forEach(function (pair) { %>
-      <tr>
-        <td class="ledger-num">
-          <% if (pair.href) { %>
-          <a class="ledger-num-link" href="<%- url_for(pair.href) %>" title="Project <%= pair.number %>"><%= pair.number %></a>
-          <% } else { %>
-          <span><%= pair.number %></span>
-          <% } %>
-        </td>
-        <td class="ledger-cell ledger-is" data-lens="<%= homeData.inquiry.is_sub || 'Psychology · Empirical' %>"><%- pair.is %></td>
-        <td class="ledger-cell ledger-ought" data-lens="<%= homeData.inquiry.ought_sub || 'Philosophy · Normative' %>"><%- pair.ought %></td>
-      </tr>
+          <div class="ledger-entry-title-wrap">
+            <% if (itemHref && itemTitle) { %>
+            <a class="ledger-project-link" href="<%- url_for(itemHref) %>"><%= itemTitle %></a>
+            <% } else if (itemTitle) { %>
+            <span class="ledger-project-title"><%= itemTitle %></span>
+            <% } %>
+            <% if (itemMeta) { %>
+            <span class="ledger-entry-meta"><%= itemMeta %></span>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="ledger-pair">
+          <div class="ledger-cell ledger-is">
+            <span class="ledger-mobile-label"><%= isLabel %></span>
+            <p><%- pair.is %></p>
+          </div>
+          <div class="ledger-cell ledger-ought">
+            <span class="ledger-mobile-label"><%= oughtLabel %></span>
+            <p><%- pair.ought %></p>
+          </div>
+        </div>
+      </li>
       <% }) %>
-    </tbody>
-  </table>
+    </ol>
+  </div>
 </section>
 <% } %>
 
+<% if (!showIntro) { %>
 <section class="home-section" data-ud-check="posts">
-  <div class="section-heading">
-    <h2 class="section-title"><%= (homeData && homeData.posts_title) || 'Selected Work' %></h2>
-    <a class="section-more" href="<%- url_for((homeData && homeData.posts_more_href) || '/research/') %>"><%= (homeData && homeData.posts_more_label) || 'Research' %> &rarr;</a>
-  </div>
-
-  <% if (showIntro) { %>
-  <ol class="work-index">
-    <% sortedPosts.forEach(function (post, idx) {
-      var num = post.number || ('0' + (idx + 1)).slice(-2);
-      var stage = post.stage_short || (post.category_label ? post.category_label.split('/')[0].trim() : post.status);
-    %>
-    <li class="work-index-row">
-      <span class="work-index-num"><%= num %></span>
-      <a class="work-index-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
-      <span class="work-index-line" aria-hidden="true"></span>
-      <span class="work-index-meta">
-        <% if (stage) { %><span class="work-index-stage"><%= stage %></span> &middot; <% } %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY') %></time>
-      </span>
-    </li>
-    <% }) %>
-  </ol>
-  <% } else { %>
   <div class="post-list">
     <% page.posts.each(function (post) { %>
     <article class="post-item">
@@ -142,26 +164,27 @@
         <% if (post.number) { %>
         <span>No. <%= post.number %></span>
         <% } %>
-        <% if (post.category_label || post.status) { %>
-        <span class="post-badge"><%= post.category_label || post.status %></span>
+        <% if (post.stage_short || post.category_label || post.status) { %>
+        <span class="post-badge"><%= post.stage_short || post.category_label || post.status %></span>
         <% } %>
       </div>
-      <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+      <h2 class="post-item-heading">
+        <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+      </h2>
       <div class="post-item-summary">
         <%
           var rawSummary = post.summary || strip_html(post.excerpt || post.content).replace(/\s+/g, ' ').trim();
           var shortSummary = rawSummary.length > 240 ? rawSummary.slice(0, 240).trim() + '…' : rawSummary;
         %>
         <%= shortSummary %>
-        <a class="read-more" href="<%- url_for(post.path) %>"><%= theme.excerpt_link || __('read_more') %></a>
       </div>
     </article>
     <% }) %>
   </div>
-  <% } %>
 
   <%- partial('_partial/paginator') %>
 </section>
+<% } %>
 
 <% if (showIntro && homeData && homeData.news && homeData.news.length) { %>
 <section class="home-section" data-ud-check="news">
@@ -175,7 +198,7 @@
     <% homeData.news.slice(0, 4).forEach(function (entry) { %>
     <li class="leader-row">
       <span class="leader-date"><%= entry.date %></span>
-      <span class="leader-text"><%= entry.content %></span>
+      <span class="leader-text"><%- entry.content %></span>
     </li>
     <% }) %>
   </ul>

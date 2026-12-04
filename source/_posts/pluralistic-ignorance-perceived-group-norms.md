@@ -3,8 +3,8 @@ title: "Pluralistic Ignorance and Perceived Group Norms"
 subtitle: "An exploratory survey examining the gap between private attitudes and perceived group consensus"
 date: 2026-05-12 10:00:00
 number: "03"
-stage_short: "Exploratory"
-method_note: "Local Survey (n = 25 / 40) · Social Psychology"
+stage_short: "Exploratory survey"
+method_note: "Local survey (n = 25 / 40)"
 status: "Exploratory Study"
 category_label: "Exploratory Study"
 title_number: true
@@ -21,7 +21,7 @@ summary: "A small exploratory survey sparked by observing group behavior during 
 ---
 
 <div class="editorial-note">
-<strong>Scope Note:</strong> This was a small exploratory survey conducted within a single local group (<em>n</em> = 25 responses from 40 distributed)—not a representative population study or a causal experiment.
+<strong>Scope Note:</strong> This was a small exploratory survey conducted within a single local group (<em>n</em> = 25 responses from 40 distributed), not a representative population study or a causal experiment.
 </div>
 
 ## Research Question
@@ -73,13 +73,5 @@ Out of $40$ questionnaires distributed within the local group, $25$ completed re
     <div class="survey-bar-track"><div class="survey-bar-fill is-light" style="width: 4%;"></div></div>
     <span class="survey-bar-val">1 (4%)</span>
   </div>
-  <div class="survey-figure-note">Note: This was a small exploratory survey conducted within a single local group—not a representative population study or a causal experiment.</div>
+  <div class="survey-figure-note">Note: This was a small exploratory survey conducted within a single local group, not a representative population study or a causal experiment.</div>
 </div>
-
-## Related Concepts
-
-- **Pluralistic Ignorance**
-- **Perceived Group Norms**
-- **Conformity**
-- **Private Attitudes vs. Public Behavior**
-- **Social Pressure**

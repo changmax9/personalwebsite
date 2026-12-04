@@ -16,8 +16,8 @@ menu:
 # Secondary index link in footer
 footer_archives: /archives/
 
-# RSS
-rss: /atom.xml
+# RSS public links disabled in UI (feed endpoint in _config.yml left intact)
+rss: false
 
 # Author Masthead (shown on Home page)
 masthead:
@@ -25,12 +25,7 @@ masthead:
   name: Max Chang
   full_name: Man Ching Chang
   chinese_name: 張文正
-  role: Student interested in Philosophy & Psychology
-  institution: Shanghai High School International Division (SHSID)
-  graduation: Expected Graduation · June 2027
-  location: Shanghai, China
-  epigraph: "I am interested not only in what people believe, but also in why they believe it, how those beliefs are formed, and whether the reasons behind them are sufficient."
-  secondary_epigraph: "Understanding how people think is only part of the question. I am equally interested in whether the way we arrive at our beliefs gives us good reasons to trust them."
+  affiliation: Shanghai High School International Division, Class of 2027
   links:
     - label: Email
       href: mailto:changmax2009@gmail.com
@@ -74,6 +69,6 @@ dark_mode:
   toggle: true
 
 # Footer
-copyright: "2026 Max Chang (Man Ching Chang)"
-last_updated: "December 2026"
-footer_note: "Shanghai High School International Division · Philosophy & Psychology"
+copyright: "2026 Max Chang"
+last_updated: ""
+footer_note: ""

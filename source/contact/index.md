@@ -1,17 +1,25 @@
 ---
 title: Contact
-kicker: Correspondence
-description: I welcome correspondence regarding philosophy, psychology, student research collaborations, or shared readings in social epistemology and group dynamics.
 date: 2026-12-01 09:00:00
 ---
 
-Email is the most reliable way to reach me. Please feel free to write about any of the projects, working drafts, or questions outlined on this site.
+Email is the best way to reach me about any of the working papers, projects, or questions on this site.
 
-## Direct Correspondence
-
-| Channel | Details |
-| :--- | :--- |
-| **Email** | [changmax2009@gmail.com](mailto:changmax2009@gmail.com) |
-| **Institution** | Shanghai High School International Division (SHSID) · Shanghai, China |
-| **GitHub** | [github.com/changmax9](https://github.com/changmax9) — Code repositories and small digital projects exploring human behavior and interactive learning. |
-| **LinkedIn** | [linkedin.com/in/manchingchang](https://www.linkedin.com/in/manchingchang) — Academic background, ensemble leadership, and ongoing activities. |
+<div class="profile-dl">
+  <div class="profile-dl-row">
+    <div class="profile-dl-term">Email</div>
+    <div class="profile-dl-val"><a href="mailto:changmax2009@gmail.com">changmax2009@gmail.com</a></div>
+  </div>
+  <div class="profile-dl-row">
+    <div class="profile-dl-term">GitHub</div>
+    <div class="profile-dl-val"><a href="https://github.com/changmax9" target="_blank" rel="noopener noreferrer">github.com/changmax9</a></div>
+  </div>
+  <div class="profile-dl-row">
+    <div class="profile-dl-term">LinkedIn</div>
+    <div class="profile-dl-val"><a href="https://www.linkedin.com/in/manchingchang" target="_blank" rel="noopener noreferrer">linkedin.com/in/manchingchang</a></div>
+  </div>
+  <div class="profile-dl-row">
+    <div class="profile-dl-term">School</div>
+    <div class="profile-dl-val">Shanghai High School International Division (SHSID), Shanghai</div>
+  </div>
+</div>

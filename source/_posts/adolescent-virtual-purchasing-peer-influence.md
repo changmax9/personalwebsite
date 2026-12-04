@@ -3,8 +3,8 @@ title: "Adolescent Virtual Purchasing and Peer Influence"
 subtitle: "Social environments, perceived peer expectations, and digital consumption"
 date: 2026-08-20 10:00:00
 number: "02"
-stage_short: "Collaborative"
-method_note: "Research Lead / First Author · Social Psychology"
+stage_short: "Collaborative study"
+method_note: "Social psychology, first author"
 status: "Ongoing Collaborative Research"
 category_label: "Collaborative Project"
 role: "Research Lead / First Author"
@@ -33,7 +33,7 @@ summary: "A collaborative social psychology project investigating how peer influ
 
 This collaborative social psychology project examines how peer influence may affect adolescents' virtual purchasing behavior.
 
-The inquiry focuses on the relationship between social environments, perceived expectations among peers, and individual purchasing decisions in digital spaces—where virtual goods, cosmetic items, and in-platform status markers often carry immediate social visibility among peer groups.
+The inquiry focuses on the relationship between social environments, perceived expectations among peers, and individual purchasing decisions in digital spaces, where virtual goods, cosmetic items, and in-platform status markers often carry immediate social visibility among peer groups.
 
 ## Core Analytical Dimensions
 
@@ -43,13 +43,5 @@ The inquiry focuses on the relationship between social environments, perceived e
 | Perceived Social Expectations | Whether perceived norms within a peer group diverge from adolescents' private valuations. |
 | Digital Context | How online social environments amplify conformity cues and status signaling. |
 | Adolescent Decision-Making | How social norms interact with individual judgment in virtual consumption settings. |
-
-## Related Concepts
-
-- **Peer Influence**
-- **Adolescent Behavior**
-- **Social Norms**
-- **Virtual Consumption**
-- **Decision-Making**
 
 *Further methodological and empirical details will be added as the study progresses.*

@@ -3,8 +3,8 @@ title: "Civic Circle: Social Information and Individual Judgment"
 subtitle: "An exploratory educational pilot on reported polling information and opinion revision"
 date: 2025-11-18 10:00:00
 number: "04"
-stage_short: "Pilot"
-method_note: "Two-Group Educational Pilot · Social Influence"
+stage_short: "Classroom pilot"
+method_note: "Two-group pilot exercise"
 status: "Pilot Experiment"
 category_label: "Pilot Experiment / Educational Research"
 title_number: true
@@ -32,7 +32,7 @@ summary: "An exploratory educational pilot comparing participants exposed to rep
 
 *Civic Circle* was an exploratory pilot project examining whether exposure to reported group opinion influences individual responses. The activity compared participants exposed to reported polling information with participants in a comparison group who were not exposed to the same information.
 
-The exercise raises questions about social influence, conformity, and the relationship between individual judgment and perceived majority opinion—connecting directly to broader epistemological questions about when treating group polling as evidence is rational versus merely conformist.
+The exercise raises questions about social influence, conformity, and the relationship between individual judgment and perceived majority opinion. It connects directly to broader epistemological questions about when treating group polling as evidence is rational versus merely conformist.
 
 ## Pilot Observations
 
@@ -43,11 +43,3 @@ The exercise raises questions about social influence, conformity, and the relati
 
 - Three response changes were observed in the group exposed to reported polling information.
 - No response changes were observed in the comparison group.
-
-## Related Concepts
-
-- **Social Information**
-- **Conformity**
-- **Perceived Majority Opinion**
-- **Individual Judgment**
-- **Social Influence**

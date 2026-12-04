@@ -24,22 +24,8 @@
     <% } %>
   </header>
 
-  <% if (page.stages && page.stages.length) { %>
-  <section class="stage-legend" aria-label="<%= page.stages_label || 'Research stage definitions' %>">
-    <div class="stage-legend-header"><%= page.stages_heading || 'Stage Key — Explicit Scope & Status' %></div>
-    <div class="stage-legend-grid">
-      <% page.stages.forEach(function (st) { %>
-      <div class="stage-legend-item">
-        <span class="stage-legend-name"><%= st.label %></span>
-        <span class="stage-legend-desc"><%= st.desc %></span>
-      </div>
-      <% }) %>
-    </div>
-  </section>
-  <% } %>
-
   <% if (dossierPosts.length) { %>
-  <section class="dossiers-section" aria-label="<%= page.dossiers_title || 'Project Dossiers' %>">
+  <section class="dossiers-section" aria-label="<%= page.dossiers_title || 'Projects' %>">
     <% if (page.dossiers_title) { %>
     <h2 class="dossiers-heading"><%= page.dossiers_title %></h2>
     <% } %>
@@ -62,16 +48,43 @@
           <% } %>
         </div>
 
-        <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+        <h2 class="post-item-heading">
+          <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+        </h2>
 
         <div class="post-item-summary">
           <%= shortSummary %>
-          <a class="read-more" href="<%- url_for(post.path) %>"><%= theme.excerpt_link || __('read_more') %></a>
         </div>
       </article>
       <% }) %>
     </div>
+
+    <% if (page.stages && page.stages.length) { %>
+    <details class="stage-legend-details">
+      <summary class="stage-legend-summary"><%= page.stages_heading || 'About research stages' %></summary>
+      <dl class="stage-legend-list">
+        <% page.stages.forEach(function (st) { %>
+        <div class="stage-legend-row">
+          <dt class="stage-legend-name"><%= st.label %></dt>
+          <dd class="stage-legend-desc"><%= st.desc %></dd>
+        </div>
+        <% }) %>
+      </dl>
+    </details>
+    <% } %>
   </section>
+  <% } else if (page.stages && page.stages.length) { %>
+  <details class="stage-legend-details">
+    <summary class="stage-legend-summary"><%= page.stages_heading || 'About research stages' %></summary>
+    <dl class="stage-legend-list">
+      <% page.stages.forEach(function (st) { %>
+      <div class="stage-legend-row">
+        <dt class="stage-legend-name"><%= st.label %></dt>
+        <dd class="stage-legend-desc"><%= st.desc %></dd>
+      </div>
+      <% }) %>
+    </dl>
+  </details>
   <% } %>
 
   <%- partial('_partial/toc') %>

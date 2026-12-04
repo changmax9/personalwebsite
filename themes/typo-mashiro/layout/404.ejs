@@ -1,5 +1,6 @@
 <section class="not-found" data-ud-check="primary-content">
-  <div class="not-found-code">404</div>
-  <p class="not-found-msg"><%= __('page_not_found') %></p>
-  <a class="read-more" href="<%- url_for('/') %>"><%= __('back_home') %></a>
+  <p class="not-found-code" aria-hidden="true">404</p>
+  <h1 class="not-found-title"><%= __('page_not_found') %></h1>
+  <p class="not-found-msg">This page does not exist or may have moved.</p>
+  <a class="not-found-link" href="<%- url_for('/') %>">&larr; <%= __('back_home') %></a>
 </section>

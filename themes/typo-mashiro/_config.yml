@@ -10,7 +10,7 @@ favicon: /favicon.svg
 #   Home: /
 #   Archives: /archives/
 
-rss: /atom.xml
+rss: false
 
 masthead:
   enable: false

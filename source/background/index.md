@@ -1,57 +1,51 @@
 ---
 title: Background
-kicker: Biography, Education & Practice
-description: Intellectual biography and academic preparation at Shanghai High School International Division alongside orchestral conducting, community performance, and composition.
 date: 2026-12-01 09:00:00
-toc: true
+toc: false
 ---
 
 ## About
 
-Max Chang (Man Ching Chang · 張文正) is a high school student and student researcher at **Shanghai High School International Division (SHSID)** with primary academic interests in **philosophy** and **psychology**.
+I am a high school student at Shanghai High School International Division (SHSID) in Shanghai, with academic interests in philosophy and psychology.
 
-His empirical interests center on how individuals form beliefs, evaluate information, and make judgments within social environments—particularly conformity, pluralistic ignorance, adolescent decision-making, and the gap between perceived norms and private attitudes. Alongside these psychological questions, he examines their normative counterparts through epistemology, social epistemology, and political philosophy, asking when individual reasoning and majority agreement provide genuine justification for collective decisions.
+On the empirical side, I am interested in how individuals form beliefs, evaluate social information, and make judgments within groups, especially conformity, pluralistic ignorance, adolescent decision-making, and the gap between perceived norms and private attitudes. On the philosophical side, I examine related questions in epistemology and political philosophy, asking when individual testimony and majority agreement provide genuine justification for collective decisions.
 
-Beyond academic research, he conducts ensembles, composes music, and builds small digital projects exploring human behavior and interactive learning.
+Outside of research, I conduct student ensembles, study music composition, and build small web projects.
 
 ## Education
 
 <div class="profile-dl">
   <div class="profile-dl-row">
-    <div class="profile-dl-term">Institution</div>
-    <div class="profile-dl-val"><strong>Shanghai High School International Division (SHSID)</strong> &middot; Shanghai, China</div>
+    <div class="profile-dl-term">School</div>
+    <div class="profile-dl-val"><strong>Shanghai High School International Division (SHSID)</strong>, Shanghai</div>
   </div>
   <div class="profile-dl-row">
     <div class="profile-dl-term">Graduation</div>
-    <div class="profile-dl-val">Expected June 2027 (High School Diploma, Grade 11 &middot; Enrolled 2015–2027)</div>
+    <div class="profile-dl-val">Expected June 2027 (Grade 11, enrolled 2015–2027)</div>
   </div>
   <div class="profile-dl-row">
-    <div class="profile-dl-term">Academic Focus</div>
-    <div class="profile-dl-val">Philosophy &amp; Psychology (Epistemology, Political Philosophy, Social Psychology, Behavioral Research)</div>
+    <div class="profile-dl-term">Interests</div>
+    <div class="profile-dl-val">Philosophy and Psychology (epistemology, political philosophy, social psychology)</div>
   </div>
 </div>
 
-<p class="coursework-line"><span class="coursework-label">Coursework</span>AP Psychology&nbsp;&middot; AP Statistics&nbsp;&middot; AP English Language &amp; Composition&nbsp;&middot; AP Macroeconomics&nbsp;&middot; AP Calculus AB&nbsp;&middot; AP Physics 1&nbsp;&middot; Physics C: Mechanics&nbsp;&middot; AP Music Theory</p>
+<p class="coursework-line"><span class="coursework-label">Coursework</span>AP Psychology, AP Statistics, AP English Language &amp; Composition, AP Macroeconomics, AP Calculus AB, AP Physics 1, Physics C: Mechanics, AP Music Theory</p>
 
 ## Academic Distinctions
-
-*Recorded concisely below; intellectual inquiry remains the primary focus of this site.*
 
 | Recognition / Examination | Record |
 | :--- | :--- |
 | John Locke Essay Competition | Commendation |
-| AP Examinations (Score of 5) | Calculus AB · Physics 1 · Psychology · Music Theory |
+| AP Examinations (Score of 5) | Calculus AB, Physics 1, Psychology, Music Theory |
 | SAT | 1530 |
 
-## Music & Collective Practice
+## Music
 
-> In rehearsal, I am particularly interested in collaborative leadership and the relationship between musical interpretation and collective decision-making—encouraging musicians to express disagreement and participate actively in interpretive discussion.
-
-Ensemble rehearsals and community performances offer a practical setting for the same questions that motivate my academic work: how groups coordinate interpretation, surface disagreement, and respond to audience feedback.
+Conducting, chamber organizing, and composition have been central parts of my life at SHSID alongside academic work.
 
 ### SHS Youth Philharmonic Orchestra
 
-*Founder, Music Director & Conductor · Aug 2024 – Present*
+*Founder, Music Director & Conductor, Aug 2024 – Present*
 
 - Founded a student-led orchestra growing from 20+ founding players to 40–50 musicians; also serving as Composer-in-Residence and Head of Public Relations.
 - Organized four concerts reaching more than 500 audience members across campus and community events.
@@ -59,16 +53,16 @@ Ensemble rehearsals and community performances offer a practical setting for the
 
 ### Nursing Home Ensemble
 
-*Community Music Initiative · Ongoing*
+*Community Music Initiative, Ongoing*
 
 - Coordinates more than 30 student musicians for at least six community performances annually.
 - Collected over 40 listener questionnaires and expanded repertoire to rock, City Pop, and Chinese popular classics in direct response to audience preferences.
 
 ### Composition & Student Societies
 
-*Boston Conservatory at Berklee · SHS Composing Club · Yueyun Society*
+*Boston Conservatory at Berklee, SHS Composing Club, Yueyun Society*
 
-- Student Composer in ongoing composition studies at **Boston Conservatory at Berklee**, following completion of the 2-week High School Composition Intensive at Berklee College of Music & Boston Conservatory at Berklee (Boston, July 2025; certificate).
+- Student Composer in ongoing composition studies at **Boston Conservatory at Berklee**, following completion of the 2-week High School Composition Intensive at Berklee College of Music and Boston Conservatory at Berklee (Boston, July 2025; certificate).
 - Serving as President of the **SHS Composing Club** and Founder of **Yueyun Society** (established 2024).
 
 ## Timeline
@@ -76,7 +70,7 @@ Ensemble rehearsals and community performances offer a practical setting for the
 <ul class="leader-list">
   <li class="leader-row">
     <span class="leader-date">2026.10</span>
-    <span class="leader-text">Developing an ongoing philosophical manuscript on majority rule and reason-divergence in political epistemology.</span>
+    <span class="leader-text">Drafting an unpublished philosophical manuscript on majority rule and reason-divergence in political epistemology.</span>
   </li>
   <li class="leader-row">
     <span class="leader-date">2026.08</span>
@@ -96,7 +90,7 @@ Ensemble rehearsals and community performances offer a practical setting for the
   </li>
   <li class="leader-row">
     <span class="leader-date">2025.07</span>
-    <span class="leader-text">Completed the 2-week High School Composition Intensive at Berklee College of Music &amp; the Boston Conservatory at Berklee (Boston), honored with a certificate.</span>
+    <span class="leader-text">Completed the 2-week High School Composition Intensive at Berklee College of Music and the Boston Conservatory at Berklee (Boston), honored with a certificate.</span>
   </li>
   <li class="leader-row">
     <span class="leader-date">2024.09</span>

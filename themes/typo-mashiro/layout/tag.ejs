@@ -1,13 +1,13 @@
 <section data-ud-check="tag">
   <header class="page-banner">
     <div class="page-banner-kicker"><%= __('tag') %></div>
-    <h1 class="page-banner-title">⌗<%= page.tag %></h1>
+    <h1 class="page-banner-title"><%= page.tag %></h1>
   </header>
 
   <% if (site.tags && site.tags.length) { %>
   <div class="taxonomy-cloud" aria-label="All tags">
     <% site.tags.sort('name').forEach(function (t) { %>
-    <a class="<%= t.name === page.tag ? 'is-current' : '' %>" href="<%- url_for(t.path) %>">⌗<%= t.name %> (<%= t.length %>)</a>
+    <a class="<%= t.name === page.tag ? 'is-current' : '' %>" href="<%- url_for(t.path) %>"><%= t.name %> (<%= t.length %>)</a>
     <% }) %>
   </div>
   <% } %>
